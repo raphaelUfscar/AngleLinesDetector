@@ -1,0 +1,3 @@
+{
+    "files": ["demeter/metadata.py","main.py","general_plots.py","demeter/colorindex.py","tmd.py","covid.py","demeter/sptools.py","useful_commands.txt"]
+}
