@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE QtCreatorProject>
-<!-- Written by QtCreator 4.14.2, 2021-05-05T19:00:35. -->
+<!-- Written by QtCreator 4.14.2, 2021-05-08T18:30:49. -->
 <qtcreator>
  <data>
   <variable>EnvironmentId</variable>
@@ -165,16 +165,16 @@
     <valuelist type="QVariantList" key="CustomOutputParsers"/>
     <value type="int" key="PE.EnvironmentAspect.Base">2</value>
     <valuelist type="QVariantList" key="PE.EnvironmentAspect.Changes"/>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">main</value>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/Projects/software/Python/loadImageFolder/main.py</value>
-    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/Projects/software/Python/loadImageFolder/main.py</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">main2</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/main.py</value>
+    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/main.py</value>
     <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/Projects/software/Python/loadImageFolder/main.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/main.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
     <value type="bool" key="RunConfiguration.UseQmlDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseQmlDebuggerAuto">true</value>
-    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/Projects/software/Python/loadImageFolder</value>
+    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector</value>
    </valuemap>
    <valuemap type="QVariantMap" key="ProjectExplorer.Target.RunConfiguration.1">
     <value type="QString" key="Analyzer.Perf.CallgraphMode">dwarf</value>
@@ -232,16 +232,15 @@
     <valuelist type="QVariantList" key="CustomOutputParsers"/>
     <value type="int" key="PE.EnvironmentAspect.Base">2</value>
     <valuelist type="QVariantList" key="PE.EnvironmentAspect.Changes"/>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">tmd</value>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/Projects/software/Python/loadImageFolder/tmd.py</value>
-    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/Projects/software/Python/loadImageFolder/tmd.py</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/Projects/software/Python/loadImageFolder/tmd.py</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">useful_commands2</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/useful_commands.txt</value>
+    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/useful_commands.txt</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/useful_commands.txt</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
     <value type="bool" key="RunConfiguration.UseQmlDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseQmlDebuggerAuto">true</value>
-    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/Projects/software/Python/loadImageFolder</value>
+    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector</value>
    </valuemap>
    <valuemap type="QVariantMap" key="ProjectExplorer.Target.RunConfiguration.2">
     <value type="QString" key="Analyzer.Perf.CallgraphMode">dwarf</value>
@@ -299,16 +298,15 @@
     <valuelist type="QVariantList" key="CustomOutputParsers"/>
     <value type="int" key="PE.EnvironmentAspect.Base">2</value>
     <valuelist type="QVariantList" key="PE.EnvironmentAspect.Changes"/>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">metadata</value>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter/metadata.py</value>
-    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter/metadata.py</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter/metadata.py</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">general_plots2</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/general_plots.py</value>
+    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/general_plots.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/general_plots.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
     <value type="bool" key="RunConfiguration.UseQmlDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseQmlDebuggerAuto">true</value>
-    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter</value>
+    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector</value>
    </valuemap>
    <valuemap type="QVariantMap" key="ProjectExplorer.Target.RunConfiguration.3">
     <value type="QString" key="Analyzer.Perf.CallgraphMode">dwarf</value>
@@ -366,16 +364,15 @@
     <valuelist type="QVariantList" key="CustomOutputParsers"/>
     <value type="int" key="PE.EnvironmentAspect.Base">2</value>
     <valuelist type="QVariantList" key="PE.EnvironmentAspect.Changes"/>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">colorindex</value>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter/colorindex.py</value>
-    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter/colorindex.py</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter/colorindex.py</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">metadata2</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/metadata.py</value>
+    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/metadata.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/metadata.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
     <value type="bool" key="RunConfiguration.UseQmlDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseQmlDebuggerAuto">true</value>
-    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter</value>
+    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter</value>
    </valuemap>
    <valuemap type="QVariantMap" key="ProjectExplorer.Target.RunConfiguration.4">
     <value type="QString" key="Analyzer.Perf.CallgraphMode">dwarf</value>
@@ -433,16 +430,15 @@
     <valuelist type="QVariantList" key="CustomOutputParsers"/>
     <value type="int" key="PE.EnvironmentAspect.Base">2</value>
     <valuelist type="QVariantList" key="PE.EnvironmentAspect.Changes"/>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">sptools</value>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter/sptools.py</value>
-    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter/sptools.py</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter/sptools.py</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">colorindex2</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/colorindex.py</value>
+    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/colorindex.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/colorindex.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
     <value type="bool" key="RunConfiguration.UseQmlDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseQmlDebuggerAuto">true</value>
-    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/Projects/software/Python/loadImageFolder/demeter</value>
+    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter</value>
    </valuemap>
    <valuemap type="QVariantMap" key="ProjectExplorer.Target.RunConfiguration.5">
     <value type="QString" key="Analyzer.Perf.CallgraphMode">dwarf</value>
@@ -500,16 +496,15 @@
     <valuelist type="QVariantList" key="CustomOutputParsers"/>
     <value type="int" key="PE.EnvironmentAspect.Base">2</value>
     <valuelist type="QVariantList" key="PE.EnvironmentAspect.Changes"/>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">general_plots</value>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/Projects/software/Python/loadImageFolder/general_plots.py</value>
-    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/Projects/software/Python/loadImageFolder/general_plots.py</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/Projects/software/Python/loadImageFolder/general_plots.py</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">sptools2</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/sptools.py</value>
+    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/sptools.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/sptools.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
     <value type="bool" key="RunConfiguration.UseQmlDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseQmlDebuggerAuto">true</value>
-    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/Projects/software/Python/loadImageFolder</value>
+    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter</value>
    </valuemap>
    <valuemap type="QVariantMap" key="ProjectExplorer.Target.RunConfiguration.6">
     <value type="QString" key="Analyzer.Perf.CallgraphMode">dwarf</value>
@@ -567,16 +562,15 @@
     <valuelist type="QVariantList" key="CustomOutputParsers"/>
     <value type="int" key="PE.EnvironmentAspect.Base">2</value>
     <valuelist type="QVariantList" key="PE.EnvironmentAspect.Changes"/>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">covid</value>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/Projects/software/Python/loadImageFolder/covid.py</value>
-    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/Projects/software/Python/loadImageFolder/covid.py</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/Projects/software/Python/loadImageFolder/covid.py</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">tmd2</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/tmd.py</value>
+    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/tmd.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/tmd.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
     <value type="bool" key="RunConfiguration.UseQmlDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseQmlDebuggerAuto">true</value>
-    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/Projects/software/Python/loadImageFolder</value>
+    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector</value>
    </valuemap>
    <valuemap type="QVariantMap" key="ProjectExplorer.Target.RunConfiguration.7">
     <value type="QString" key="Analyzer.Perf.CallgraphMode">dwarf</value>
@@ -634,16 +628,15 @@
     <valuelist type="QVariantList" key="CustomOutputParsers"/>
     <value type="int" key="PE.EnvironmentAspect.Base">2</value>
     <valuelist type="QVariantList" key="PE.EnvironmentAspect.Changes"/>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">useful_commands</value>
-    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/Projects/software/Python/loadImageFolder/useful_commands.txt</value>
-    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/Projects/software/Python/loadImageFolder/useful_commands.txt</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
-    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/Projects/software/Python/loadImageFolder/useful_commands.txt</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">covid2</value>
+    <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/covid.py</value>
+    <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/covid.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/covid.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
     <value type="bool" key="RunConfiguration.UseQmlDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseQmlDebuggerAuto">true</value>
-    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/Projects/software/Python/loadImageFolder</value>
+    <value type="QString" key="RunConfiguration.WorkingDirectory.default">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector</value>
    </valuemap>
    <value type="int" key="ProjectExplorer.Target.RunConfigurationCount">8</value>
   </valuemap>

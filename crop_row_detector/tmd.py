@@ -15,27 +15,6 @@ from demeter import colorindex
 from demeter import sptools
 import matplotlib.pyplot as plt
 
-#*****************************************************************************************
-#*****************************************************************************************
-def get_binary_trail(img_trail):
-
-    kernel = np.ones((5,5),np.uint8)
-    trilha_rgb = cv2.resize(img_trail, (480, 290))
-    trilha_gray = cv2.cvtColor(trilha_rgb,cv2.COLOR_BGR2GRAY)
-    trilha_blur = cv2.GaussianBlur(trilha_gray,(7,7),0)
-    trilha_canny = cv2.Canny(trilha_blur,100,100)
-    trilha_dialation = cv2.dilate(trilha_canny,kernel,iterations=1)
-
-    sptools.img_show(trilha_gray,"gray",trilha_blur,"blur",trilha_canny,"canny",trilha_dialation,"dilation")
-
-    return 1
-
-#*****************************************************************************************
-#*****************************************************************************************
-
-def get_other_colors(img):
-    colorindex.RGBVI(img)
-    sptools.img_show(img, "lab")
 
 #*****************************************************************************************
 #*****************************************************************************************
@@ -85,8 +64,6 @@ def apply_segmentation_process(img,veg_index='EXCESS_GREEN'):
     elif veg_index == 'EXCESS_GREEN_RED':
         imgVegIndex= colorindex.ExGR(img,adjust='clip')
 
-    #sptools.img_show(imgVegIndex, "Saida ExG",color_map='hsv')
-
 
     imgVegIndex = np.array(imgVegIndex, np.uint8)
     thr1, imgVegIndex = cv2.threshold(imgVegIndex, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
@@ -95,8 +72,6 @@ def apply_segmentation_process(img,veg_index='EXCESS_GREEN'):
     se2 = cv2.getStructuringElement(cv2.MORPH_RECT, (3,3))
     mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_CLOSE, se1)
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se2)
-
-
 
     return mask
 
@@ -145,8 +120,12 @@ def vertical_projection(img):
     index_pos = np.array(diff_positive)
     index_neg = np.array(diff_negative)
 
-    if (index_neg[0] > index_pos[0]): #Make sure the first border is left crop
-        index_pos = np.delete(index_pos,0)
+    print(index_neg)
+    print(index_pos)
+
+    if (index_neg.size >= 1):
+        if (index_neg[0] > index_pos[0]): #Make sure the first border is left crop
+            index_pos = np.delete(index_pos,0)
 
 
     if (index_neg.size != index_pos.size):#Make sure that entire crop limit has been obtained
@@ -164,12 +143,12 @@ def vertical_projection(img):
     #*************** Do not delete this section: It serves to evaluate the main processing **************
 
 
-    plt.imshow(img_draw,cmap='gray')
-    plt.plot(vertical_proj,label='vertical proj')
-    plt.plot(thr_vert_proj,label='threshold')
-    plt.plot(thr_diff,label='diff')
-    plt.legend()
-    plt.show()
+    #plt.imshow(img_draw,cmap='gray')
+    #plt.plot(vertical_proj,label='vertical proj')
+    #plt.plot(thr_vert_proj,label='threshold')
+    #plt.plot(thr_diff,label='diff')
+    #plt.legend()
+    #plt.show()
 
     #***********************************************************************************
 
