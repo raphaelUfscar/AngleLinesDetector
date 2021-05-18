@@ -25,6 +25,7 @@ dist/
 
 # JetBrains IDE
 .idea/
+*.user
 
 # Unit test reports
 TEST*.xml
@@ -39,6 +40,7 @@ Thumbs.db
 *.app
 *.exe
 *.war
+
 
 # Large media files
 *.mp4

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE QtCreatorProject>
-<!-- Written by QtCreator 4.14.2, 2021-05-08T18:30:49. -->
+<!-- Written by QtCreator 4.14.2, 2021-05-14T23:40:51. -->
 <qtcreator>
  <data>
   <variable>EnvironmentId</variable>
@@ -235,6 +235,7 @@
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">useful_commands2</value>
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/useful_commands.txt</value>
     <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/useful_commands.txt</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
     <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/useful_commands.txt</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
@@ -301,6 +302,7 @@
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">general_plots2</value>
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/general_plots.py</value>
     <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/general_plots.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
     <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/general_plots.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
@@ -367,6 +369,7 @@
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">metadata2</value>
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/metadata.py</value>
     <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/metadata.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
     <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/metadata.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
@@ -433,6 +436,7 @@
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">colorindex2</value>
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/colorindex.py</value>
     <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/colorindex.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
     <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/colorindex.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
@@ -499,6 +503,7 @@
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">sptools2</value>
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/sptools.py</value>
     <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/sptools.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
     <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/demeter/sptools.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
@@ -565,6 +570,7 @@
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">tmd2</value>
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/tmd.py</value>
     <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/tmd.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
     <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/tmd.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
@@ -631,6 +637,7 @@
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.DisplayName">covid2</value>
     <value type="QString" key="ProjectExplorer.ProjectConfiguration.Id">PythonEditor.RunConfiguration./home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/covid.py</value>
     <value type="QString" key="ProjectExplorer.RunConfiguration.BuildKey">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/covid.py</value>
+    <value type="QString" key="PythonEditor.RunConfiguation.Interpreter">{0758bdd2-cd76-4cf0-9fca-c63b950a5c45}</value>
     <value type="QString" key="PythonEditor.RunConfiguation.Script">/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/covid.py</value>
     <value type="bool" key="RunConfiguration.UseCppDebugger">false</value>
     <value type="bool" key="RunConfiguration.UseCppDebuggerAuto">true</value>
