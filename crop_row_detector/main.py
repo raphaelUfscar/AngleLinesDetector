@@ -28,7 +28,7 @@ for fn in img_names:
 
     img_final = split(img_1,save_path,20,1,'Teste_',i,img)
 
-    sptools.img_show(img, "Original",img_final,"Segmetation Process")
+    #sptools.img_show(img, "Original",img_final,"Segmetation Process")
 
     i += 1
 

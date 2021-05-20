@@ -50,7 +50,7 @@ def split(img_input,save_path,vertical_slices,horizontal_slices,name,qtt,image_o
             img = img2
     cv2.imwrite(save_path + 'Full_image_%02i.png' %qtt,img2)
     #sptools.img_show(img2,"exg after slice")
-    sptools.img_show(img_colorida,"exg after slice")
+    sptools.img_show(img_colorida,"final process")
 
     return img2
 
@@ -60,18 +60,20 @@ def split(img_input,save_path,vertical_slices,horizontal_slices,name,qtt,image_o
 def apply_segmentation_process(img,veg_index='EXCESS_GREEN'):
 
     if veg_index == 'EXCESS_GREEN':
-        imgVegIndex= colorindex.ExG(img,adjust='clip')
+        imgVegIndex= colorindex.ExG(img,adjust='test')
     elif veg_index == 'EXCESS_GREEN_RED':
         imgVegIndex= colorindex.ExGR(img,adjust='clip')
 
 
-    imgVegIndex = np.array(imgVegIndex, np.uint8)
+    imgVegIndex = np.array(255 * imgVegIndex, np.uint8)
     thr1, imgVegIndex = cv2.threshold(imgVegIndex, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
 
-    se1 = cv2.getStructuringElement(cv2.MORPH_RECT, (5,5))
+    se1 = cv2.getStructuringElement(cv2.MORPH_RECT, (15,15))
     se2 = cv2.getStructuringElement(cv2.MORPH_RECT, (3,3))
+    #mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_ERODE, se1)
     mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_CLOSE, se1)
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se2)
+    #mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se2)
+    sptools.img_show(cv2.bitwise_not(mask),"original",imgVegIndex,"segmentation process")
 
     return mask
 
@@ -84,22 +86,23 @@ def vertical_projection(img):
     img_copy = img
 
     (height,width) = img_copy.shape
-    img_copy[img_copy == 0] = 0 # Convert black spots to ones
-    img_copy[img_copy == 255] = 1 # Convert white spots to zeros
+    img_copy[img_copy == 0] = 0     # Convert black spots to ones
+    img_copy[img_copy == 255] = 1   # Convert white spots to zeros
 
-    #*************** Calculates the vertical projectior and apply the threshold
+    #*************** Calculates the vertical projectior and apply the threshold ************
 
-    vertical_proj = np.sum(img_copy,axis=0)
+    vertical_proj = height - np.sum(img_copy,axis=0) # detect the land
+    #vertical_proj = np.sum(img_copy,axis=0)
     thr_vert_proj = np.zeros(width)
     for k in range(0,width):
         if vertical_proj[k] > (0.9*height):
             thr_vert_proj[k] = vertical_proj[k]
 
-    #*************** Calculates the differencial of the threshold vertical projection
+    #*************** Calculates the differencial of the threshold vertical projection ******
 
     diff_thr_vert_proj = np.diff(thr_vert_proj,n=3)
 
-    #*************** Calculates the threshold for the differencial **********
+    #*************** Calculates the threshold for the differencial *************************
 
     thr_diff = np.zeros(width)
 
@@ -115,7 +118,7 @@ def vertical_projection(img):
             thr_diff[m] = diff_thr_vert_proj[m]
             diff_negative.append(m)
 
-    #*************** Gets the position of the borders **************
+    #*************** Gets the position of the borders *************************************
 
     index_pos = np.array(diff_positive)
     index_neg = np.array(diff_negative)
@@ -132,11 +135,11 @@ def vertical_projection(img):
         index_neg = np.delete(index_neg, -1)
 
 
-    #*************** Gets and draws the center of the crops **************
+    #*************** Gets and draws the center of the crops ********************************
     pixel_draw_pos = np.zeros(index_neg.size)
     for p in range(0,index_neg.size):
         pixel_draw_pos[p] = int (index_neg[p] + ((index_pos[p] - index_neg[p])/2))
-        img_draw = cv2.circle(img_copy,(int(pixel_draw_pos[p]),int(height/2)),3,0,1)
+        img_draw = cv2.circle(img_copy,(int(pixel_draw_pos[p]),int(height/2)),3,(155,155,155),0,2)
 
 
 
