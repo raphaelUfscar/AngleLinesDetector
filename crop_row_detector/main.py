@@ -1,6 +1,6 @@
 # This Python file uses the following encoding: utf-8
 import sys
-from PySide2.QtWidgets import QApplication
+#from PySide2.QtWidgets import QApplication
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
@@ -10,9 +10,10 @@ from tmd import *
 #**************** DEFINES ****************************************
 #********************************************************************
 
-load_path = '/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/Input_Images/'
 
-save_path = '/home/raphael/Documents/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/Output_Images/'
+load_path = '/home/raphael/Documentos/Projetos/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/Input_Images/'
+save_path = '/home/raphael/Documentos/Projetos/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/Output_Images/'
+
 
 #**************** START PROCESS ****************************************
 #********************************************************************
