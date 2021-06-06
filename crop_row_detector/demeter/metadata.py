@@ -5,6 +5,7 @@ from PIL import Image
 from PIL.ExifTags import TAGS
 from PIL.ExifTags import GPSTAGS
 
+
 def __version__():
     return 'metadata version: v0.2'
 
@@ -69,11 +70,6 @@ def get_datetime(image_path):
     return dt_original
 
 
-
-
-
-
-
 def segment_estimation(h=0):
     default = 500
     low = 1000
@@ -93,3 +89,4 @@ def segment_estimation(h=0):
         segment = default
 
     return segment
+

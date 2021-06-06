@@ -5,8 +5,7 @@ Função: Color and vegetation index functions
 Última alteração: 13/11/2020
 """
 
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+
 
 import cv2
 import numpy as np
@@ -353,7 +352,7 @@ def ExG(img, adjust='clip'):
     # Image output conditioning
     img_ExG = image_adjustment(img_ExG, adjust)
 
-    return img_ExG*255
+    return img_ExG
 
 
 # ~~~~~~~~~~~~~~~~~~Excess Red - ExR~~~~~~~~~~~~~~~~~~~
