@@ -5,8 +5,7 @@ Função: Color and vegetation index functions
 Última alteração: 13/11/2020
 """
 
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+
 
 import cv2
 import numpy as np
