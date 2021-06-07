@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 # *****************************************************************************************
 
 
-def apply_segmentation_process(img, veg_index='EXCESS_GREEN'):
+def apply_segmentation_process(img, veg_index='EXCESS_GREEN',type_det = 'CROP'):
 
     if veg_index == 'EXCESS_GREEN':
         imgVegIndex = colorindex.ExG(img, adjust='test')
@@ -29,25 +29,30 @@ def apply_segmentation_process(img, veg_index='EXCESS_GREEN'):
     # mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_ERODE, se1)
     mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_CLOSE, se1)
     # mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se2)
-    sptools.img_show(cv2.bitwise_not(mask), "Inversion from ExG + Closing", imgVegIndex, "ExG only")
 
-    return mask
+    if type_det == 'CROP':
+        # sptools.img_show(img, "original", imgVegIndex, "ExG only", mask, "Closing")
+        return mask  # if crop
+    elif type_det == 'LAND':
+        # sptools.img_show(img, "original",  cv2.bitwise_not(imgVegIndex), "ExG only",  cv2.bitwise_not(mask), "Inversion from ExG + Closing")
+        return cv2.bitwise_not(mask) # if land
+
 
 # *****************************************************************************************
 # *****************************************************************************************
 
 
-def split(img_input, save_path, vertical_slices, horizontal_slices, name, qtt, image_original):
+def split(img_input, save_path, vertical_slices, horizontal_slices, name, image_original):
 
-    img_colorida = image_original.copy()
     img = img_input.copy()
-    img2 = img
     height, width = img.shape
+    img2 = img
+    img_blk = np.zeros((height, width, 1), np.uint8) # create an empty image
+    img_blk.fill(255) # fills with white the image created
+    img_dots = img_blk
 
     CROP_W_SIZE = horizontal_slices  # Number of pieces Horizontally
     CROP_H_SIZE = vertical_slices  # Number of pieces Vertically to each Horizontal
-    img_blk = np.zeros((height, width, 1), np.uint8)
-    img_blk.fill(255)
 
     for ih in range(CROP_H_SIZE):
         for iw in range(CROP_W_SIZE):
@@ -60,20 +65,13 @@ def split(img_input, save_path, vertical_slices, horizontal_slices, name, qtt, i
             img = img[y:y+h, x:x+w]
 
             array_draws = vertical_projection(img)
-            # print(array_draws)
 
             for ii in range(0, array_draws.size):
                 #img_colorida = cv2.circle(img_colorida, (int(array_draws[ii]), int(y+(h/2))), 3, 0, 2)
-                img_colorida = cv2.circle(img_blk, (int(array_draws[ii]), int(y+(h/2))), 3, 0, 2)
+                img_dots = cv2.circle(img_blk, (int(array_draws[ii]), int(y+(h/2))), 3, 0, -1, cv2.LINE_AA)
 
-            # NAME = str(time.time())
-            # cv2.imwrite(save_path + name + '%02i.png' %ih,img)
             img = img2
-    cv2.imwrite(save_path + 'Full_image_%02i.png' % qtt, img2)
-    # sptools.img_show(img2,"exg after slice")
-    sptools.img_show(img_colorida,  "final process")
-
-    return img2
+    return img_dots
 
 # *****************************************************************************************
 # *****************************************************************************************
@@ -82,15 +80,13 @@ def split(img_input, save_path, vertical_slices, horizontal_slices, name, qtt, i
 def vertical_projection(img):
 
     img_copy = img
-
     (height, width) = img_copy.shape
     img_copy[img_copy == 0] = 0     # Convert black spots to ones
     img_copy[img_copy == 255] = 1   # Convert white spots to zeros
 
     # --------- Calculates the vertical projectior and apply the threshold
 
-    # vertical_proj = height - np.sum(img_copy, axis=0)  # detect the land
-    vertical_proj = np.sum(img_copy, axis=0)  # detect the crow
+    vertical_proj = np.sum(img_copy, axis=0)  # detect the intesit of the white
     thr_vert_proj = np.zeros(width)
     for k in range(0, width):
         if vertical_proj[k] > (0.9*height):
@@ -121,25 +117,28 @@ def vertical_projection(img):
     index_pos = np.array(diff_positive)
     index_neg = np.array(diff_negative)
 
-    print(index_neg)
-    print(index_pos)
+    if ((index_neg.size == 0) or (index_pos.size == 0)):
+        index_pos = np.array([])
+        #return index_pos
+    else:
+        if(index_neg.size >= 1):
+            if (index_neg[0] > index_pos[0]):  # Make sure the first border is left crop
+                # print(index_neg)
+                # print(index_pos)
+                index_pos = np.delete(index_pos, 0)
+            if(index_neg.size != index_pos.size):  # Make sure that entire crop limit has been obtained
+                index_neg = np.delete(index_neg, -1)   # delete the last element
 
-    if (index_neg.size >= 1):
-        if (index_neg[0] > index_pos[0]):  # Make sure the first border is left crop
-            index_pos = np.delete(index_pos, 0)
 
-    if (index_neg.size != index_pos.size):  # Make sure that entire crop limit has been obtained
-        index_neg = np.delete(index_neg, -1)
-
-    # --------- Gets and draws the center of the crops
+    # --------- Gets and draws the center of the crops  #
 
     pixel_draw_pos = np.zeros(index_neg.size)
+
     for p in range(0, index_neg.size):
         pixel_draw_pos[p] = int(index_neg[p] + ((index_pos[p] - index_neg[p])/2))
-        # img_draw = cv2.circle(img_copy, (int(pixel_draw_pos[p]), int(height/2)), 3, (155, 155, 155), 0, 2)
 
     # -------- Don't delete this section: Its evaluates feature extraction  #
-    # plt.imshow(img_draw,cmap='gray')                                      #
+    # plt.imshow(img_copy,cmap='gray')                                      #
     # plt.plot(vertical_proj,label='vertical proj')                         #
     # plt.plot(thr_vert_proj,label='threshold')                             #
     # plt.plot(thr_diff,label='diff')                                       #
