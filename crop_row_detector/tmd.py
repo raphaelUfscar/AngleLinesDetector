@@ -8,16 +8,20 @@ import numpy as np
 from demeter import colorindex
 from demeter import sptools
 import matplotlib.pyplot as plt
+from sklearn.decomposition import PCA
+import warnings
+
+warnings.filterwarnings("ignore")
 
 
 # *****************************************************************************************
 # *****************************************************************************************
 
 
-def apply_segmentation_process(img, veg_index='EXCESS_GREEN',type_det = 'CROP'):
+def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP'):
 
     if veg_index == 'EXCESS_GREEN':
-        imgVegIndex = colorindex.ExG(img, adjust='test')
+        imgVegIndex = colorindex.ExG(img, adjust='clip')
     elif veg_index == 'EXCESS_GREEN_RED':
         imgVegIndex = colorindex.ExGR(img, adjust='clip')
 
@@ -26,15 +30,16 @@ def apply_segmentation_process(img, veg_index='EXCESS_GREEN',type_det = 'CROP'):
 
     se1 = cv2.getStructuringElement(cv2.MORPH_RECT, (15, 15))
     se2 = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
+    se3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
     # mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_ERODE, se1)
-    mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_CLOSE, se1)
-    # mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se2)
+    mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_CLOSE, se2)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se1)
 
     if type_det == 'CROP':
-        # sptools.img_show(img, "original", imgVegIndex, "ExG only", mask, "Closing")
+        #sptools.img_show(img, "original", imgVegIndex, "ExG only", mask, "Closing")
         return mask  # if crop
     elif type_det == 'LAND':
-        # sptools.img_show(img, "original",  cv2.bitwise_not(imgVegIndex), "ExG only",  cv2.bitwise_not(mask), "Inversion from ExG + Closing")
+        #sptools.img_show(img, "original",  cv2.bitwise_not(imgVegIndex), "ExG only",  cv2.bitwise_not(mask), "Inversion from ExG + Closing")
         return cv2.bitwise_not(mask) # if land
 
 
@@ -47,12 +52,12 @@ def split(img_input, save_path, vertical_slices, horizontal_slices, name, image_
     img = img_input.copy()
     height, width = img.shape
     img2 = img
-    img_blk = np.zeros((height, width, 1), np.uint8) # create an empty image
-    img_blk.fill(255) # fills with white the image created
+    img_blk = np.zeros((height, width, 1), np.uint8)  # create an empty image
+    img_blk.fill(255)  # fills white pixels the image created
     img_dots = img_blk
 
     CROP_W_SIZE = horizontal_slices  # Number of pieces Horizontally
-    CROP_H_SIZE = vertical_slices  # Number of pieces Vertically to each Horizontal
+    CROP_H_SIZE = vertical_slices  # n° of pieces Vertically to each Horizontal
 
     for ih in range(CROP_H_SIZE):
         for iw in range(CROP_W_SIZE):
@@ -61,9 +66,7 @@ def split(img_input, save_path, vertical_slices, horizontal_slices, name, image_
             y = int(height/CROP_H_SIZE * ih)
             h = int(height / CROP_H_SIZE)
             w = int(width / CROP_W_SIZE)
-            # print(x,y,h,w)
             img = img[y:y+h, x:x+w]
-
             array_draws = vertical_projection(img)
 
             for ii in range(0, array_draws.size):
@@ -119,7 +122,7 @@ def vertical_projection(img):
 
     if ((index_neg.size == 0) or (index_pos.size == 0)):
         index_pos = np.array([])
-        #return index_pos
+        return index_pos
     else:
         if(index_neg.size >= 1):
             if (index_neg[0] > index_pos[0]):  # Make sure the first border is left crop
@@ -128,7 +131,6 @@ def vertical_projection(img):
                 index_pos = np.delete(index_pos, 0)
             if(index_neg.size != index_pos.size):  # Make sure that entire crop limit has been obtained
                 index_neg = np.delete(index_neg, -1)   # delete the last element
-
 
     # --------- Gets and draws the center of the crops  #
 
@@ -149,3 +151,63 @@ def vertical_projection(img):
     img_copy[img_copy == 0] = 0  # Convert black spots to ones
     img_copy[img_copy == 1] = 255  # Convert back white to original scale
     return pixel_draw_pos
+
+# *****************************************************************************************
+# *****************************************************************************************
+
+
+def pca_analysis(img):
+
+    # Para todo pixel que for valor (int 255) (float 1) colocar na coluna o valor de x e y do pixel e o pixel na linha
+
+    [row, col] = img.shape
+    row_axes = []
+    col_axes = []
+    cnt = 0
+    for i in range(row):
+        for j in range(col):
+            if img[i,j] == 0:
+                row_axes.append(i)
+                col_axes.append(j)
+                cnt = cnt + 1
+
+
+
+    img_array = [row_axes, col_axes]
+
+    pca = PCA(n_components=2)
+    principal_components = pca.fit_transform(img_array)
+
+    print('Princpal componentes')
+    print(principal_components)
+
+    angle = np.arctan(principal_components[0,1]/principal_components[1,1])*(180/np.pi)
+    print('angle')
+    print(angle)
+
+    print('PCA explained variance ratio:')
+    pca_ratio = pca.explained_variance_ratio_
+    print(pca_ratio)
+
+    print('PCA explained variance Sum:')
+    print(np.sum(pca_ratio))
+
+    #  fig, ax = plt.subplots()
+    #  ax.bar(pca_names, pca_ratio)
+    #  # ax.set_xticks(np.arange(pca_names.shape[0]))
+    #  ax.set_xticklabels(pca_names, rotation=60, ha='right')
+    #  fig.tight_layout()
+    #  plt.show()
+
+
+def middle_edge_detection(img):
+    height, width = img.shape
+    img_blk = np.zeros((height, width, 1), np.uint8)  # create an empty image
+    contours,hierarchy = cv2.findContours(img, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
+    #print(len(contours))
+    idx = 0
+    for idx in hierarchy[idx][0]:
+        frame = cv2.drawContours(img_blk, contours, idx, (128,128,128), 2, cv2.FILLED, hierarchy);
+    sptools.img_show(frame, "edges")
+    thr1, frame = cv2.threshold(frame, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
+    return frame
