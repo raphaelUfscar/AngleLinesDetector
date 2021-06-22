@@ -5,42 +5,8 @@
 
 import cv2
 import numpy as np
-from demeter import colorindex
 from demeter import sptools
 import matplotlib.pyplot as plt
-from sklearn.decomposition import PCA
-import warnings
-
-warnings.filterwarnings("ignore")
-
-
-# *****************************************************************************************
-# *****************************************************************************************
-
-
-def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP'):
-
-    if veg_index == 'EXCESS_GREEN':
-        imgVegIndex = colorindex.ExG(img, adjust='clip')
-    elif veg_index == 'EXCESS_GREEN_RED':
-        imgVegIndex = colorindex.ExGR(img, adjust='clip')
-
-    imgVegIndex = np.array(255 * imgVegIndex, np.uint8)
-    thr1, imgVegIndex = cv2.threshold(imgVegIndex, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
-
-    se1 = cv2.getStructuringElement(cv2.MORPH_RECT, (15, 15))
-    se2 = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
-    se3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
-    # mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_ERODE, se1)
-    mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_CLOSE, se2)
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se1)
-
-    if type_det == 'CROP':
-        #sptools.img_show(img, "original", imgVegIndex, "ExG only", mask, "Closing")
-        return mask  # if crop
-    elif type_det == 'LAND':
-        #sptools.img_show(img, "original",  cv2.bitwise_not(imgVegIndex), "ExG only",  cv2.bitwise_not(mask), "Inversion from ExG + Closing")
-        return cv2.bitwise_not(mask) # if land
 
 
 # *****************************************************************************************
@@ -156,58 +122,6 @@ def vertical_projection(img):
 # *****************************************************************************************
 
 
-def pca_analysis(img):
-
-    # Para todo pixel que for valor (int 255) (float 1) colocar na coluna o valor de x e y do pixel e o pixel na linha
-
-    [row, col] = img.shape
-    row_axes = []
-    col_axes = []
-    cnt = 0
-    for i in range(row):
-        for j in range(col):
-            if img[i,j] == 0:
-                row_axes.append(i)
-                col_axes.append(j)
-                cnt = cnt + 1
 
 
 
-    img_array = [row_axes, col_axes]
-
-    pca = PCA(n_components=2)
-    principal_components = pca.fit_transform(img_array)
-
-    print('Princpal componentes')
-    print(principal_components)
-
-    angle = np.arctan(principal_components[0,1]/principal_components[1,1])*(180/np.pi)
-    print('angle')
-    print(angle)
-
-    print('PCA explained variance ratio:')
-    pca_ratio = pca.explained_variance_ratio_
-    print(pca_ratio)
-
-    print('PCA explained variance Sum:')
-    print(np.sum(pca_ratio))
-
-    #  fig, ax = plt.subplots()
-    #  ax.bar(pca_names, pca_ratio)
-    #  # ax.set_xticks(np.arange(pca_names.shape[0]))
-    #  ax.set_xticklabels(pca_names, rotation=60, ha='right')
-    #  fig.tight_layout()
-    #  plt.show()
-
-
-def middle_edge_detection(img):
-    height, width = img.shape
-    img_blk = np.zeros((height, width, 1), np.uint8)  # create an empty image
-    contours,hierarchy = cv2.findContours(img, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
-    #print(len(contours))
-    idx = 0
-    for idx in hierarchy[idx][0]:
-        frame = cv2.drawContours(img_blk, contours, idx, (128,128,128), 2, cv2.FILLED, hierarchy);
-    sptools.img_show(frame, "edges")
-    thr1, frame = cv2.threshold(frame, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
-    return frame

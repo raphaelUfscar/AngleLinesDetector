@@ -8,7 +8,7 @@ from demeter import sptools
 # *****************************************************************************************
 
 
-def apply_hough_transform(img,vows):
+def find_lines(img, vows):
 
     # # [edge_detection]
     dst = cv.Canny(img, 50, 200, None, 3)
@@ -18,7 +18,7 @@ def apply_hough_transform(img,vows):
     cdst = cv.cvtColor(dst, cv.COLOR_GRAY2RGB)
 
     #  Standard Hough Line Transform
-    lines = cv.HoughLines(dst, 2, np.pi / 180, vows, None, 0, 0, -0.3*np.pi, 0.3*np.pi)
+    lines = cv.HoughLines(dst, 2, np.pi / 180, vows, None, 0, 0, -0.4*np.pi, 0.4*np.pi)
 
     # Draw the lines
     if lines is not None:
@@ -32,8 +32,7 @@ def apply_hough_transform(img,vows):
             pt1 = (int(x0 + 1000*(-b)), int(y0 + 1000*(a)))
             pt2 = (int(x0 - 1000*(-b)), int(y0 - 1000*(a)))
 
-            cv.line(cdst, pt1, pt2, (0,255,255), 3, cv.LINE_AA)
-
+            cv.line(cdst, pt1, pt2, (0, 255, 255), 3, cv.LINE_AA)
 
     # Show results
     return cdst
