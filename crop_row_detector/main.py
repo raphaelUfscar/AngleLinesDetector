@@ -25,34 +25,37 @@ for fn in img_names:
     img = cv2.imread(fn)  # load images
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
 
+    stage = 2
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ 1° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    first_stage = common.apply_segmentation_process(img, 'EXCESS_GREEN_RED', 'CROP')
-
+    if stage == 1:
+        first_stage = common.apply_segmentation_process(img, 'EXCESS_GREEN_RED', 'CROP')
+        stage = 2
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ 2° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    algorithm = 3
-
-    if algorithm == 1:
-        second_stage = edge.middle_edge_detection(first_stage)
-    # ---------------------------------------------------------------------
-    elif algorithm == 2:
-        slices = 20
-        second_stage = tmd.split(first_stage, save_path, slices, 1, 'Teste_', img)
-    # ---------------------------------------------------------------------
-    elif algorithm == 3:
-        second_stage = pca.find_orientation(first_stage)
-
+    if stage == 2:
+        algorithm = 3
+        if algorithm == 1:
+            second_stage = edge.middle_edge_detection(first_stage)
+            stage = 3
+        # ---------------------------------------------------------------------
+        elif algorithm == 2:
+            slices = 20
+            second_stage = tmd.split(first_stage, save_path, slices, 1, 'Teste_', img)
+            stage = 3
+        # ---------------------------------------------------------------------
+        elif algorithm == 3:
+            second_stage = pca.main_pca(img,img)
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ 3° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    vows = 15
-    third_stage = hough.find_lines(second_stage, vows)
-
-    cv2.imwrite(save_path + 'Full_image_%02i.png' % i, cv2.cvtColor(third_stage, cv2.COLOR_RGB2BGR))
-    sptools.img_show(img, "Original",second_stage, "Feature extracted",third_stage,"Hough Process")
+    if stage == 3:
+        vows = 15
+        third_stage = hough.find_lines(second_stage, vows)
+        cv2.imwrite(save_path + 'Full_image_%02i.png' % i, cv2.cvtColor(third_stage, cv2.COLOR_RGB2BGR))
+        sptools.img_show(img, "Original",second_stage, "Feature extracted",third_stage,"Hough Process")
     i += 1
 
 
