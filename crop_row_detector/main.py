@@ -17,15 +17,15 @@ load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/Output_Images/'
 
 # img_names = glob(os.path.join(load_path, 'trilha_*.png'))  # Ants Path
-#img_names = glob(os.path.join(load_path, 'cana_*.png'))  # Sugarcane Path
-img_names = glob(os.path.join(load_path, 'debug_*.png'))  # Debug application
+img_names = glob(os.path.join(load_path, 'cana_*.png'))  # Sugarcane Path
+#img_names = glob(os.path.join(load_path, 'debug_*.png'))  # Debug application
 
 i = 0
 for fn in img_names:
     img = cv2.imread(fn)  # load images
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
 
-    stage = 2
+    stage = 1
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ 1° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -47,7 +47,7 @@ for fn in img_names:
             stage = 3
         # ---------------------------------------------------------------------
         elif algorithm == 3:
-            second_stage = pca.main_pca(img,img)
+            second_stage = pca.main_pca(img, first_stage)
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ 3° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
