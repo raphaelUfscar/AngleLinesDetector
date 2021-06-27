@@ -5,58 +5,16 @@ from sklearn.decomposition import PCA
 import numpy as np
 import cv2
 import matplotlib.pyplot as plt
+from demeter import sptools
 
 
 # *****************************************************************************************
 # *****************************************************************************************
-
-
-def find_orientation(img):
-
-    # Para todo pixel que for valor (int 255) (float 1) colocar na coluna o valor de x e y do pixel e o pixel na linha
-
-    [row, col] = img.shape
-    print(img.shape)
-    row_axes = []
-    col_axes = []
-
-    for i in range(row):
-        for j in range(col):
-            if img[i, j] == 255:
-                row_axes.append(i)
-                col_axes.append(j)
-
-    img_array = [row_axes, col_axes]
-
-    pca = PCA(n_components=2)
-    principal_components = pca.fit_transform(img_array)
-
-    print('Princpal componentes')
-    print(principal_components)
-
-    angle = np.arctan(principal_components[0, 1]/principal_components[1, 1])*(180/np.pi)
-    print('angle')
-    print(angle)
-
-    print('PCA explained variance ratio:')
-    pca_ratio = pca.explained_variance_ratio_
-    print(pca_ratio)
-
-    print('PCA explained variance Sum:')
-    print(np.sum(pca_ratio))
-
-    #  fig, ax = plt.subplots()
-    #  ax.bar(pca_names, pca_ratio)
-    #  # ax.set_xticks(np.arange(pca_names.shape[0]))
-    #  ax.set_xticklabels(pca_names, rotation=60, ha='right')
-    #  fig.tight_layout()
-    #  plt.show()
-
-    return img
 
 
 def main_pca(src, bw, preprocess="true"):
-
+    img_blk = np.zeros((src.shape[0], src.shape[1], src.shape[2]), np.uint8)  # create an empty image
+    img_blk.fill(255)  # fills white pixels the image created
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     if preprocess == "false":
         cv2.imshow('src', src)
@@ -71,27 +29,44 @@ def main_pca(src, bw, preprocess="true"):
         plt.figure(2)
         plt.imshow(bw, cmap='gray')
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
     contours, hierarchy = cv2.findContours(bw, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
     areas = []
     areas_angle = []
+    hypotenuse_vector = []
     for i, c in enumerate(contours):
         area = cv2.contourArea(c)  # Calculate the area of each contour
         # Ignore contours that are too small or too large
-        if area < 1e2 or 1e5 < area:
+        if area < 1e3 or 1e6 < area:
             continue
         areas.append(area)
         # Draw each contour only for visualisation purposes
-        #cv2.drawContours(src, contours, i, (0, 0, 255), 2)
-        angle = getOrientation(c, src)  # Find the orientation of each shape
-        print(angle*(180/np.pi))
+        cv2.drawContours(img_blk, contours, i, (0, 0, 255), 1)
+        angle, hypotenuse = getOrientation(c, img_blk)  # Find the orientation of each shape
+        # angle = (angle + (np.pi/2))*(180/np.pi)
+        angle = (angle)*(180/np.pi)
         areas_angle.append(angle)
+        hypotenuse_vector.append(hypotenuse)
+
     plt.figure(3)
-    plt.imshow(src, cmap='gray')
+    plt.imshow(img_blk, cmap='gray')
+
+    plt.figure(4)
+    plt.subplot(131)
+    plt.title("Angle hist")
+    hist = plt.hist(areas_angle, 40)  # arguments are passed to np.histogram
+
+    plt.subplot(132)
+    plt.title("Hyp hist")
+    hist = plt.hist(hypotenuse_vector, bins="auto")  # arguments are passed to np.histogram
+
+    plt.subplot(133)
+    plt.title("Hyp vs angle")
+    hist = plt.plot(areas_angle, hypotenuse_vector, 'ro')  # arguments are passed to np.histogram
+    plt.show()
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Calculate the direction of the largest connected domain
-    ind = np.argmax(areas)
+    #ind = np.argmax(areas)
     # imgRotation = rotate_img(src, areas_angle[ind])
     # plt.figure(4)
     # plt.imshow(imgRotation, cmap='gray')
@@ -119,10 +94,10 @@ def getOrientation(pts, img):
     cv2.circle(img, cntr, 3, (255, 0, 255), 2)  # Draw a circle at the center of PCA
     p1 = (cntr[0] + 0.02 * eigenvectors[0, 0] * eigenvalues[0, 0], cntr[1] + 0.02 * eigenvectors[0, 1] * eigenvalues[0, 0])
     p2 = (cntr[0] - 0.02 * eigenvectors[1, 0] * eigenvalues[1, 0], cntr[1] - 0.02 * eigenvectors[1, 1] * eigenvalues[1, 0])
-    drawAxis(img, cntr, p1, (0, 0, 0), 4)
+    error_minimum = drawAxis(img, cntr, p1, (0, 0, 0), 1)      # black
     drawAxis(img, cntr, p2, (255, 255, 0), 1)  # yellow
     angle = np.arctan((eigenvectors[0, 1])/(eigenvectors[0, 0]))  # orientation in radians #PCA first dimension angle
-    return angle
+    return [angle, error_minimum]
 
 # *****************************************************************************************
 # *****************************************************************************************
@@ -131,20 +106,20 @@ def getOrientation(pts, img):
 def drawAxis(img, p_, q_, colour, scale):
     p = list(p_)
     q = list(q_)
-
     angle = np.arctan((p[1] - q[1])/(p[0] - q[0]))  # angle in radians
     hypotenuse = np.sqrt((p[1] - q[1]) * (p[1] - q[1]) + (p[0] - q[0]) * (p[0] - q[0]))
     # Here we lengthen the arrow by a factor of scale
     q[0] = p[0] - scale * hypotenuse * np.cos(angle)
     q[1] = p[1] - scale * hypotenuse * np.sin(angle)
-    cv2.line(img, (int(p[0]), int(p[1])), (int(q[0]), int(q[1])), colour, 3, cv2.LINE_AA)
+    cv2.line(img, (int(p[0]), int(p[1])), (int(q[0]), int(q[1])), colour, 2, cv2.LINE_AA)
     # create the arrow hooks
     p[0] = q[0] + 9 * np.cos(angle + np.pi / 4)
     p[1] = q[1] + 9 * np.sin(angle + np.pi / 4)
-    cv2.line(img, (int(p[0]), int(p[1])), (int(q[0]), int(q[1])), colour, 3, cv2.LINE_AA)
+    cv2.line(img, (int(p[0]), int(p[1])), (int(q[0]), int(q[1])), colour, 2, cv2.LINE_AA)
     p[0] = q[0] + 9 * np.cos(angle - np.pi / 4)
     p[1] = q[1] + 9 * np.sin(angle - np.pi / 4)
-    cv2.line(img, (int(p[0]), int(p[1])), (int(q[0]), int(q[1])), colour, 3, cv2.LINE_AA)
+    cv2.line(img, (int(p[0]), int(p[1])), (int(q[0]), int(q[1])), colour, 2, cv2.LINE_AA)
+    return hypotenuse
 
 # *****************************************************************************************
 # *****************************************************************************************
