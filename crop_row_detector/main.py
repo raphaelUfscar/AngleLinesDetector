@@ -19,7 +19,7 @@ save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 # img_names = glob(os.path.join(load_path, 'trilha_*.png'))  # Ants Path
 #img_names = glob(os.path.join(load_path, 'cana_*.png'))  # Sugarcane Path
 #img_names = glob(os.path.join(load_path, 'debug_*.png'))  # Debug application
-img_names = glob(os.path.join(load_path, 'artigo_*.png'))  # article for discipline
+img_names = glob(os.path.join(load_path, 'artigo_3*.png'))  # article for discipline
 
 i = 0
 for fn in img_names:
@@ -39,11 +39,10 @@ for fn in img_names:
     # ~~~~~~~~~~~~ 2° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     if stage == 2:
-        algorithm = 3
+        algorithm = 1
         # -------------------------------------------------------------------
         if algorithm == 1:
-            second_stage = edge.middle_edge_detection(first_stage)
-            stage = 3
+            second_stage = edge.main_edges(first_stage)
         # -------------------------------------------------------------------
         elif algorithm == 2:
             slices = 20

@@ -22,10 +22,10 @@ def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP', k
 
     se1 = cv2.getStructuringElement(cv2.MORPH_RECT, (1*kernel, 1*kernel))
     se3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kernel*3, kernel*3))
-    se5 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kernel*5, kernel*5))
+    se5 = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel*5, kernel*5))
 
     mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_CLOSE, se5)
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se3)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se1)
 
     if type_det == 'CROP':
         sptools.img_show(img, "original", imgVegIndex, "ExG only", mask, "Closing")
