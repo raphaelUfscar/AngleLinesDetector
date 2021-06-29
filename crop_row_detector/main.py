@@ -17,9 +17,9 @@ load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/Output_Images/'
 
 # img_names = glob(os.path.join(load_path, 'trilha_*.png'))  # Ants Path
-#img_names = glob(os.path.join(load_path, 'cana_*.png'))  # Sugarcane Path
+img_names = glob(os.path.join(load_path, 'cana_*.png'))  # Sugarcane Path
 #img_names = glob(os.path.join(load_path, 'debug_*.png'))  # Debug application
-img_names = glob(os.path.join(load_path, 'artigo_3*.png'))  # article for discipline
+#img_names = glob(os.path.join(load_path, 'artigo_*.png'))  # article for discipline
 
 i = 0
 for fn in img_names:
@@ -42,7 +42,7 @@ for fn in img_names:
         algorithm = 1
         # -------------------------------------------------------------------
         if algorithm == 1:
-            second_stage = edge.main_edges(first_stage)
+            second_stage = edge.main_edges(img, first_stage)
         # -------------------------------------------------------------------
         elif algorithm == 2:
             slices = 20

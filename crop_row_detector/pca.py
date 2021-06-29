@@ -66,7 +66,7 @@ def main_pca(src, bw, preprocess="true"):
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Calculate the direction of the largest connected domain
-    #ind = np.argmax(areas)
+    # ind = np.argmax(areas)
     # imgRotation = rotate_img(src, areas_angle[ind])
     # plt.figure(4)
     # plt.imshow(imgRotation, cmap='gray')

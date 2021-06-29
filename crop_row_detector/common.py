@@ -10,7 +10,7 @@ from demeter import sptools
 # *****************************************************************************************
 # *****************************************************************************************
 
-def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP', kernel = 1):
+def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP', kernel = 2):
 
     if veg_index == 'EXCESS_GREEN':
         imgVegIndex = colorindex.ExG(img, adjust='clip')
@@ -22,7 +22,7 @@ def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP', k
 
     se1 = cv2.getStructuringElement(cv2.MORPH_RECT, (1*kernel, 1*kernel))
     se3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kernel*3, kernel*3))
-    se5 = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel*5, kernel*5))
+    se5 = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel*4, kernel*4))
 
     mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_CLOSE, se5)
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se1)

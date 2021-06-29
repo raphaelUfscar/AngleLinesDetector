@@ -23,56 +23,76 @@ def middle_edge_detection(img):
     return frame
 
 
-def main_edges(img_bw):
+# *****************************************************************************************
+# *****************************************************************************************
+
+
+def main_edges(img, img_bw):
+    print("************ NEW IMAGE ****************************")
     how_many_zeros_vet = []
     angles = []
-    max_zeros = []
-    for angle in range(0, 180, 2):
-        print(angle)
-        img_rot = rotate_image(img_bw, angle)
-        #sptools.img_show(img_rot,"rotate")
-        accum = vertical_proj_accum(img_rot)
-        how_many_zeros_vet.append(np.count_nonzero(accum == 0))
-        angles.append(angle)
-        print(how_many_zeros_vet)
+    for angle in range(0, 180, 1):
+        img_rot = rotate_image(img_bw, angle)  # To do: why rotate returns gray scale?
+        print("width da rotacao", img_rot.shape[1])
+        vertical_proj_accum = vertical_proj(img_rot)
 
-    max_zeros.append(np.amax(how_many_zeros_vet))
+        half_len_vert_proj = int(len(vertical_proj_accum)/2)
+        quarter_len_vert_proj = int(len(vertical_proj_accum)/4)
+        vet_wrap = np.take(vertical_proj_accum, range(half_len_vert_proj-quarter_len_vert_proj, half_len_vert_proj+quarter_len_vert_proj))
+
+        how_many_zeros_vet.append(np.count_nonzero(vet_wrap == 0))  # append zeros qtts @ angle
+        angles.append(angle)
+
+        #sptools.img_show(img_rot, "rotate")
+        #print(vertical_proj_accum)
+        print("angle evaluated", angle)
+        print("Quantidade de zeros no angulo analisado", how_many_zeros_vet)
+        print("------------------------------------")
+
     plt.plot(angles, how_many_zeros_vet)
+
+    index_max_zeros = np.argmax(how_many_zeros_vet)
+    detected_angle = angles[index_max_zeros]
+    print("detected_angle", detected_angle)
+    print("~~~~~~~~~~~~~~~~~~~~~~~~")
     plt.show()
 
+    draw_orientation(img, detected_angle)
+
+# *****************************************************************************************
+# *****************************************************************************************
 
 
-
-def vertical_proj_accum(img_bw):
+def vertical_proj(img_bw):
     img_copy = img_bw
-    print(img_copy.shape)
     (height, width) = img_copy.shape
-    img_copy = np.where(img_copy > 0, 1, img_copy)
+    img_copy = np.where(img_copy > 0, 1, img_copy) # convert any pixel > 0, = 1
 
-    #mg_copy[img_copy == 0] = 0     # Convert black spots to ones
-    #img_copy[img_copy == 255] = 1   # Convert white spots to zeros
-
-    #sptools.img_show(img_copy, "binary")
-    # --------- Calculates the vertical projectior and apply the threshold
 
     vertical_proj = np.sum(img_copy, axis=0)  # detect the intesit of the white
-    horinzontal_proj = np.sum(img_copy, axis=1)  # detect the intesit of the white
+    # horinzontal_proj = np.sum(img_copy, axis=1)  # detect the intesit of the white
 
     thr_vert_proj = np.zeros(width)
     for k in range(0, width):
-        if vertical_proj[k] > (0.2*height):
+        if vertical_proj[k] > (0.005*height):
             thr_vert_proj[k] = vertical_proj[k]
 
+
+
+
+    #sptools.img_show(img_copy, "binary")
     #plt.subplot(121)
-    #plt.plot(thr_vert_proj, label='vertical proj')
+    #plt.plot(vertical_proj, label='vertical proj')
     #plt.legend()
     #plt.subplot(122)
-    #plt.plot(horinzontal_proj, label='horizontal proj')
+    #plt.plot(thr_vert_proj, label='vertical proj threshold')
     #plt.legend()
-   # plt.show()
+    #plt.show()
 
     return thr_vert_proj
 
+# *****************************************************************************************
+# *****************************************************************************************
 
 
 def rotate_image(img_bw, angle_o):
@@ -89,4 +109,17 @@ def rotate_image(img_bw, angle_o):
     return imgRotation
 
 
+# *****************************************************************************************
+# *****************************************************************************************
+
+
+def draw_orientation(img, angle):
+    angle_radian = angle * (np.pi/180)
+    (height, width, layers) = img.shape
+    center = (int(width/2), int(height/2))
+    cv2.circle(img, center, 10, (255, 0, 255), 10)  # Draw a circle at the center of image
+    hyp = (height/2) / np.cos(angle_radian)
+    p = hyp * np.sin(angle_radian)
+    cv2.line(img, (int(width/2), int(height/2)), (int((width/2)+p),int(0)), (0, 0, 0), 10, cv2.LINE_AA)
+    sptools.img_show(img, "circle")
 
