@@ -15,20 +15,17 @@ from demeter import sptools
 def main_pca(src, bw, preprocess="true"):
     img_blk = np.zeros((src.shape[0], src.shape[1], src.shape[2]), np.uint8)  # create an empty image
     img_blk.fill(255)  # fills white pixels the image created
+
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # ~~~~ If source image needs preprocessing ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     if preprocess == "false":
-        cv2.imshow('src', src)
-        plt.figure(1)
-        plt.imshow(src, cmap='gray')
-
-        # Convert image to grayscale
-        gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
-
-        # Convert image to binary
+        gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY) # Convert image to grayscale
         th, bw = cv2.threshold(gray, 150, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
-        plt.figure(2)
+        plt.figure(1)
         plt.imshow(bw, cmap='gray')
+
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # ~~~~ Finding, filtering, get orientation for all contours ~~~~~~~~~~~~~
     contours, hierarchy = cv2.findContours(bw, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
     areas = []
     areas_angle = []
@@ -39,39 +36,28 @@ def main_pca(src, bw, preprocess="true"):
         if area < 1e3 or 1e6 < area:
             continue
         areas.append(area)
-        # Draw each contour only for visualisation purposes
-        cv2.drawContours(img_blk, contours, i, (0, 0, 255), 1)
+        cv2.drawContours(img_blk, contours, i, (0, 0, 255), 2)   # Draw each contour only for visualisation purposes
         angle, hypotenuse = getOrientation(c, img_blk)  # Find the orientation of each shape
-        # angle = (angle + (np.pi/2))*(180/np.pi)
-        angle = (angle)*(180/np.pi)
+        angle = (angle - (np.pi/2))*(180/np.pi)
         areas_angle.append(angle)
         hypotenuse_vector.append(hypotenuse)
 
-    plt.figure(3)
-    plt.imshow(img_blk, cmap='gray')
-
-    plt.figure(4)
+    plt.figure(2)
     plt.subplot(131)
-    plt.title("Angle hist")
-    hist = plt.hist(areas_angle, 40)  # arguments are passed to np.histogram
-
+    plt.imshow(img_blk, cmap='gray')
     plt.subplot(132)
-    plt.title("Hyp hist")
-    hist = plt.hist(hypotenuse_vector, bins="auto")  # arguments are passed to np.histogram
-
+    plt.title("Angle orientation histogram")
+    plt.hist(areas_angle, 40)  # arguments are passed to np.histogram
     plt.subplot(133)
-    plt.title("Hyp vs angle")
-    hist = plt.plot(areas_angle, hypotenuse_vector, 'ro')  # arguments are passed to np.histogram
+    plt.xlabel("Angle orientation")
+    plt.ylabel("Module vector")
+    plt.stem(areas_angle, hypotenuse_vector, 'ro')
     plt.show()
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Calculate the direction of the largest connected domain
     # ind = np.argmax(areas)
-    # imgRotation = rotate_img(src, areas_angle[ind])
-    # plt.figure(4)
-    # plt.imshow(imgRotation, cmap='gray')
-    plt.show()
-    print("done")
+
     return src
 
 # *****************************************************************************************

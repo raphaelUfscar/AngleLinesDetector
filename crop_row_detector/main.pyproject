@@ -1,3 +1,3 @@
 {
-    "files": ["pca.py","demeter/metadata.py","common.py","main.py","demeter/sptools.py","demeter/colorindex.py","tmd.py","useful_commands.txt","hough.py","edge.py"]
+    "files": ["useful_commands.txt","common.py","demeter/colorindex.py","tmd.py","pca.py","projection.py","hough.py","demeter/metadata.py","demeter/sptools.py","main.py"]
 }

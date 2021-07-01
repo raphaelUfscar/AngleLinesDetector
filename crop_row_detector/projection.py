@@ -7,34 +7,18 @@ from demeter import sptools
 import matplotlib.pyplot as plt
 
 
-# *****************************************************************************************
-# *****************************************************************************************
-
-
-def middle_edge_detection(img):
-    height, width = img.shape
-    img_blk = np.zeros((height, width, 1), np.uint8)  # create an empty image
-    contours, hierarchy = cv2.findContours(img, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_SIMPLE)
-    idx = 0
-    for idx in hierarchy[idx][0]:
-        frame = cv2.drawContours(img_blk, contours, idx, (128, 128, 128), 2, 8, hierarchy)
-    thr1, frame = cv2.threshold(frame, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
-    sptools.img_show(frame, "edges")
-    return frame
-
 
 # *****************************************************************************************
 # *****************************************************************************************
 
 
-def main_edges(img, img_bw):
-    print("************ NEW IMAGE ****************************")
+def main_projection(img, img_bw, debug="false"):
+
     how_many_zeros_vet = []
     angles = []
-    for angle in range(0, 180, 1):
+    for angle in range(0, 180, 5):
         img_rot = rotate_image(img_bw, angle)  # To do: why rotate returns gray scale?
-        print("width da rotacao", img_rot.shape[1])
-        vertical_proj_accum = vertical_proj(img_rot)
+        vertical_proj_accum = vertical_proj(img_rot, debug)
 
         half_len_vert_proj = int(len(vertical_proj_accum)/2)
         quarter_len_vert_proj = int(len(vertical_proj_accum)/4)
@@ -43,12 +27,13 @@ def main_edges(img, img_bw):
         how_many_zeros_vet.append(np.count_nonzero(vet_wrap == 0))  # append zeros qtts @ angle
         angles.append(angle)
 
-        #sptools.img_show(img_rot, "rotate")
-        #print(vertical_proj_accum)
-        print("angle evaluated", angle)
-        print("Quantidade de zeros no angulo analisado", how_many_zeros_vet)
-        print("------------------------------------")
+        if debug == "true":
+            print("width da img rotacionada", img_rot.shape[1])
+            print("Quantidade de zeros @ %d°: %s" % (angle, how_many_zeros_vet))
+            print("------------------------------------")
 
+    plt.xlabel('Angle [°]')
+    plt.ylabel('Zeros vegetation')
     plt.plot(angles, how_many_zeros_vet)
 
     index_max_zeros = np.argmax(how_many_zeros_vet)
@@ -63,31 +48,31 @@ def main_edges(img, img_bw):
 # *****************************************************************************************
 
 
-def vertical_proj(img_bw):
+def vertical_proj(img_bw,  debug="false"):
     img_copy = img_bw
     (height, width) = img_copy.shape
     img_copy = np.where(img_copy > 0, 1, img_copy) # convert any pixel > 0, = 1
-
 
     vertical_proj = np.sum(img_copy, axis=0)  # detect the intesit of the white
     # horinzontal_proj = np.sum(img_copy, axis=1)  # detect the intesit of the white
 
     thr_vert_proj = np.zeros(width)
     for k in range(0, width):
-        if vertical_proj[k] > (0.005*height):
+        if vertical_proj[k] > (0.005*height):  # Few vegetation is considered soil
             thr_vert_proj[k] = vertical_proj[k]
 
-
-
-
-    #sptools.img_show(img_copy, "binary")
-    #plt.subplot(121)
-    #plt.plot(vertical_proj, label='vertical proj')
-    #plt.legend()
-    #plt.subplot(122)
-    #plt.plot(thr_vert_proj, label='vertical proj threshold')
-    #plt.legend()
-    #plt.show()
+    if debug == "true":
+        plt.figure(1)
+        plt.subplot(121)
+        plt.title("Image rotated")
+        plt.imshow(img_copy, "gray")
+        plt.subplot(122)
+        plt.xlabel('Width [pixels]')
+        plt.ylabel('Sum of vertical pixels')
+        plt.plot(vertical_proj, label='vertical proj')
+        plt.plot(thr_vert_proj, 'r',label='thresholded')
+        plt.legend()
+        plt.show()
 
     return thr_vert_proj
 
