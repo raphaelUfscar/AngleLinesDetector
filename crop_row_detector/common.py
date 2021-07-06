@@ -10,7 +10,7 @@ from demeter import sptools
 # *****************************************************************************************
 # *****************************************************************************************
 
-def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP', kernel = 2):
+def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP', kernel = 2, debug="false"):
 
     if veg_index == 'EXCESS_GREEN':
         imgVegIndex = colorindex.ExG(img, adjust='clip')
@@ -28,10 +28,12 @@ def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP', k
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se1)
 
     if type_det == 'CROP':
-        sptools.img_show(img, "original", imgVegIndex, "ExG only", mask, "Closing")
+        if debug == "true":
+            sptools.img_show(img, "original", imgVegIndex, "ExG only", mask, "Closing")
         return mask  # if crop
     elif type_det == 'LAND':
-        #sptools.img_show(img, "original",  cv2.bitwise_not(imgVegIndex), "ExG only",  cv2.bitwise_not(mask), "Inversion from ExG + Closing")
+        if debug == "true":
+            sptools.img_show(img, "original",  cv2.bitwise_not(imgVegIndex), "ExG only",  cv2.bitwise_not(mask), "Inversion from ExG + Closing")
         return cv2.bitwise_not(mask)  # if land
 
 
@@ -50,3 +52,8 @@ def edge_detection(img):
     thr1, frame = cv2.threshold(frame, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
     sptools.img_show(frame, "edges")
     return frame
+
+
+# *****************************************************************************************
+# *****************************************************************************************
+

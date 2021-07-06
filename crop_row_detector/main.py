@@ -8,6 +8,8 @@ import common
 import hough
 import pca
 import projection
+import pandas as pd
+import numpy as np
 
 # **************** START APPLICATION *******************************************************
 # ******************************************************************************************
@@ -22,10 +24,16 @@ save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 img_names = glob(os.path.join(load_path, 'article_*.png'))  # article for discipline
 
 i = 0
+list_images = []
+list_angles = []
 for fn in img_names:
+    base = os.path.basename(fn)
+    file_name = (os.path.splitext(base)[0])
+    list_images.append(file_name)
     print("************ NEW IMAGE ****************************")
     img = cv2.imread(fn)  # load images
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
+
 
     stage = 1
     #algorithm = "MIDDLE"
@@ -36,8 +44,8 @@ for fn in img_names:
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ 1° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     if stage == 1:
-        #img = cv2.resize(img,(1000,800))
-        first_stage = common.apply_segmentation_process(img, 'EXCESS_GREEN', 'CROP')
+        #img = cv2.resize(img,(400,400))
+        first_stage = common.apply_segmentation_process(img, 'EXCESS_GREEN', 'CROP', 1, 'false')
         stage = 2
 
 
@@ -46,8 +54,10 @@ for fn in img_names:
     if stage == 2:
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         if algorithm == "PROJECTION":
-            second_stage = projection.main_projection(img, first_stage,  debug="false")
-
+            second_stage, angle = projection.main_projection(img, first_stage,  debug="false")
+            list_angles.append(angle)
+            final_stage = second_stage
+            stage = "final"
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         elif algorithm == "MIDDLE":
             slices = 20
@@ -63,16 +73,19 @@ for fn in img_names:
             vows = 15
             third_stage = hough.find_lines(second_stage, vows)
 
-
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ 3° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    if stage == 3:
-        cv2.imwrite(save_path + 'Full_image_%02i.png' % i, cv2.cvtColor(third_stage, cv2.COLOR_RGB2BGR))
-        sptools.img_show(img, "Original", second_stage, "Feature extracted", third_stage, "Hough Process")
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ FINAL STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    if stage == "final":
+        cv2.imwrite(save_path + file_name + '_%02i.png' % i, cv2.cvtColor(final_stage, cv2.COLOR_RGB2BGR))
+        #sptools.img_show(img, "Original", final_stage, "Feature extracted")
     i += 1
+
+print(list(zip(list_images, list_angles)))
+
+
 
 # =========================================================================================
 # ===== OOOOOO ===== O    O ====== OOO==========================================================

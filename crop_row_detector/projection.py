@@ -13,10 +13,9 @@ import matplotlib.pyplot as plt
 
 
 def main_projection(img, img_bw, debug="false"):
-
     how_many_zeros_vet = []
     angles = []
-    for angle in range(0, 180, 5):
+    for angle in range(0, 180, 1):
         img_rot = rotate_image(img_bw, angle)  # To do: why rotate returns gray scale?
         vertical_proj_accum = vertical_proj(img_rot, debug)
 
@@ -27,22 +26,26 @@ def main_projection(img, img_bw, debug="false"):
         how_many_zeros_vet.append(np.count_nonzero(vet_wrap == 0))  # append zeros qtts @ angle
         angles.append(angle)
 
-        if debug == "true":
+        if debug == "true1":
             print("width da img rotacionada", img_rot.shape[1])
             print("Quantidade de zeros @ %d°: %s" % (angle, how_many_zeros_vet))
             print("------------------------------------")
+            plt.xlabel('Angle [°]')
+            plt.ylabel('Zeros vegetation')
+            plt.plot(angles, how_many_zeros_vet)
+            plt.show()
 
-    plt.xlabel('Angle [°]')
-    plt.ylabel('Zeros vegetation')
-    plt.plot(angles, how_many_zeros_vet)
 
     index_max_zeros = np.argmax(how_many_zeros_vet)
     detected_angle = angles[index_max_zeros]
     print("detected_angle", detected_angle)
     print("~~~~~~~~~~~~~~~~~~~~~~~~")
-    plt.show()
 
-    draw_orientation(img, detected_angle)
+    img = draw_orientation(img, detected_angle)
+    if debug == "true":
+        sptools.img_show(img, "circle")
+    return [img, detected_angle]
+
 
 # *****************************************************************************************
 # *****************************************************************************************
@@ -61,7 +64,7 @@ def vertical_proj(img_bw,  debug="false"):
         if vertical_proj[k] > (0.005*height):  # Few vegetation is considered soil
             thr_vert_proj[k] = vertical_proj[k]
 
-    if debug == "true":
+    if debug == "true1":
         plt.figure(1)
         plt.subplot(121)
         plt.title("Image rotated")
@@ -70,7 +73,7 @@ def vertical_proj(img_bw,  debug="false"):
         plt.xlabel('Width [pixels]')
         plt.ylabel('Sum of vertical pixels')
         plt.plot(vertical_proj, label='vertical proj')
-        plt.plot(thr_vert_proj, 'r',label='thresholded')
+        plt.plot(thr_vert_proj, 'r', label='thresholded')
         plt.legend()
         plt.show()
 
@@ -102,9 +105,13 @@ def draw_orientation(img, angle):
     angle_radian = angle * (np.pi/180)
     (height, width, layers) = img.shape
     center = (int(width/2), int(height/2))
-    cv2.circle(img, center, 10, (255, 0, 255), 10)  # Draw a circle at the center of image
+    cv2.circle(img, center, 10, (255, 255, 0), 10)  # Draw a circle at the center of image
     hyp = (height/2) / np.cos(angle_radian)
     p = hyp * np.sin(angle_radian)
-    cv2.line(img, (int(width/2), int(height/2)), (int((width/2)+p),int(0)), (0, 0, 0), 10, cv2.LINE_AA)
-    sptools.img_show(img, "circle")
+    cv2.line(img, (int(width/2), int(height/2)), (int((width/2)+p), int(0)), (0, 0, 0), 10, cv2.LINE_AA)
+
+    cv2.putText(img, str(angle) + 'o', center, cv2.FONT_HERSHEY_SIMPLEX,
+        5, (0,0,0), 20)
+
+    return img
 
