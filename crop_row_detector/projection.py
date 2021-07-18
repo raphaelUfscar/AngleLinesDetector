@@ -12,10 +12,10 @@ import matplotlib.pyplot as plt
 # *****************************************************************************************
 
 
-def main_projection(img, img_bw, debug="false"):
+def main_projection(img, img_bw, angle_resolution, debug="false"):
     how_many_zeros_vet = []
     angles = []
-    for angle in range(0, 180, 1):
+    for angle in range(0, 180, angle_resolution):
         img_rot = rotate_image(img_bw, angle)  # To do: why rotate returns gray scale?
         vertical_proj_accum = vertical_proj(img_rot, debug)
 
@@ -30,12 +30,12 @@ def main_projection(img, img_bw, debug="false"):
             print("width da img rotacionada", img_rot.shape[1])
             print("Quantidade de zeros @ %d°: %s" % (angle, how_many_zeros_vet))
             print("------------------------------------")
-            plt.xlabel('Angle [°]')
-            plt.ylabel('Zeros vegetation')
-            plt.plot(angles, how_many_zeros_vet)
-            plt.show()
 
-
+    if debug == "true":
+        plt.xlabel('Angle [°]')
+        plt.ylabel('Soil Predominance [pixel]')
+        plt.plot(angles, how_many_zeros_vet)
+        plt.show()
     index_max_zeros = np.argmax(how_many_zeros_vet)
     detected_angle = angles[index_max_zeros]
     print("detected_angle", detected_angle)

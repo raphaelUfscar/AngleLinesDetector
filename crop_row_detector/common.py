@@ -10,7 +10,7 @@ from demeter import sptools
 # *****************************************************************************************
 # *****************************************************************************************
 
-def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP', kernel = 2, debug="false"):
+def segmentation_prcs(img, veg_index='EXCESS_GREEN', type_det='CROP', kernel = 2, debug="false"):
 
     if veg_index == 'EXCESS_GREEN':
         imgVegIndex = colorindex.ExG(img, adjust='clip')
@@ -18,18 +18,18 @@ def apply_segmentation_process(img, veg_index='EXCESS_GREEN', type_det='CROP', k
         imgVegIndex = colorindex.ExGR(img, adjust='clip')
 
     imgVegIndex = np.array(255 * imgVegIndex, np.uint8)
-    thr1, imgVegIndex = cv2.threshold(imgVegIndex, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
+    thr1, binary = cv2.threshold(imgVegIndex, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
 
     se1 = cv2.getStructuringElement(cv2.MORPH_RECT, (1*kernel, 1*kernel))
     se3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kernel*3, kernel*3))
     se5 = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel*4, kernel*4))
 
-    mask = cv2.morphologyEx(imgVegIndex, cv2.MORPH_CLOSE, se5)
+    mask = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, se5)
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, se1)
 
     if type_det == 'CROP':
         if debug == "true":
-            sptools.img_show(img, "original", imgVegIndex, "ExG only", mask, "Closing")
+            sptools.img_show(img, "original", binary, "Otsu", imgVegIndex, "ExG only", mask, "Closing")
         return mask  # if crop
     elif type_det == 'LAND':
         if debug == "true":
@@ -57,3 +57,17 @@ def edge_detection(img):
 # *****************************************************************************************
 # *****************************************************************************************
 
+def accuracy_calc(data_list):
+    accur_vet = []
+    for i in range(len(data_list)):
+        observed = data_list[i][1]
+        truth = data_list[i][2]
+        diff = (observed - truth)
+        percent_error = abs((diff/truth)*100)
+        percent_accuracy = 100 - percent_error
+        if abs(percent_accuracy) > 100:
+            percent_accuracy = 0
+        accur_vet.append(percent_accuracy)
+        print("accuracy", data_list[i][0], ": ", percent_accuracy)
+
+    return sum(accur_vet) / len(data_list)
