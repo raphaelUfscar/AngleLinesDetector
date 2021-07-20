@@ -12,6 +12,7 @@ import pandas as pd
 import numpy as np
 import time
 
+
 # **************** START APPLICATION *******************************************************
 # ******************************************************************************************
 
@@ -47,7 +48,7 @@ for fn in img_names:
     stage = 1
     [height, width, layer] = img.shape
     print("height:", height, " width:", width)
-    img = cv2.resize(img, (int(width/4), int(height/4)))
+    img = cv2.resize(img, (int(width/6), int(height/6)))
     [height, width, layer] = img.shape
     print("height:", height, " width:", width)
 
@@ -62,7 +63,7 @@ for fn in img_names:
     if stage == 2:
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         if algorithm == "PROJECTION":
-            angle_resolution = 8
+            angle_resolution = 2
             second_stage, angle = projection.main_projection(img, first_stage, angle_resolution, debug="false")
             list_angles.append(angle)
             final_stage = second_stage
@@ -94,21 +95,17 @@ for fn in img_names:
         #sptools.img_show(final_stage, file_name)
     i += 1
 
-# _______________________________________________________________________________________#
-#            EVALUETED METRICS                                                           #
-#----------------------------------------------------------------------------------------#
-mean_time = sum(time_process_imgs) / len(time_process_imgs)                              #
-print(" Processing time: %.3f seconds" % mean_time)                                      #
-                                                                                         #
-                                                                                         #
-angles_specialist = [98.6, 7.6, 83.4,  170, 96.5, 173.2, 98.6,  9.7, 172.5, 8.4,  170.9] #
-data = list(zip(list_images, list_angles, angles_specialist))                            #
-accuracy = common.accuracy_calc(data)                                                    #
-                                                                                         #
-print("____________________________")                                                    #
-print("Average accuracy:", accuracy)                                                     #
-#----------------------------------------------------------------------------------------#
-
+# _______________________________________________________________________________________ #
+#            EVALUETED METRICS                                                            #
+# ----------------------------------------------------------------------------------------#
+mean_time = sum(time_process_imgs) / len(time_process_imgs)                               #
+print(" Processing time: %.3f seconds" % mean_time)                                       #
+angles_specialist = [98.6, 7.6, 83.4, 170, 96.5, 173.2, 98.6,  9.7, 172.5, 8.4,  170.9]   #
+data = list(zip(list_images, list_angles, angles_specialist))                             #
+accuracy = common.accuracy_calc(data)                                                     #
+print("____________________________")                                                     #
+print("Average accuracy:", accuracy)                                                      #
+# ----------------------------------------------------------------------------------------#
 
 
 #     OOOOOO    O    O     OOO
