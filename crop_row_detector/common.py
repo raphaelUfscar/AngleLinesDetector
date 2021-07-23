@@ -71,3 +71,13 @@ def accuracy_calc(data_list):
         print("accuracy", data_list[i][0], ": ", percent_accuracy)
 
     return sum(accur_vet) / len(data_list)
+
+def error_absolute(data_list):
+    abs_vet = []
+    for i in range(len(data_list)):
+        observed = data_list[i][1]
+        truth = data_list[i][2]
+        diff = abs(observed - truth)
+        print("Absolute error", data_list[i][0], ": ", diff)
+
+    return diff

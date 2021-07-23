@@ -26,8 +26,8 @@ def main_projection(img, img_bw, angle_resolution, debug="false"):
         vet_wrap = np.take(vertical_proj_accum, range(half_len_vert_proj-quarter_len_vert_proj, half_len_vert_proj+quarter_len_vert_proj))
         savitzky_wrap = np.take(savitzk_vet_thr, range(half_len_vert_proj-quarter_len_vert_proj, half_len_vert_proj+quarter_len_vert_proj))
 
-        how_many_zeros_vet.append(np.count_nonzero(vet_wrap == 0))  # append zeros qtts @ angle
-        how_many_values_golay.append(np.count_nonzero(savitzky_wrap))
+        how_many_zeros_vet.append(np.count_nonzero(vet_wrap == 0))  # append zeros qtts
+        how_many_values_golay.append(np.count_nonzero(savitzky_wrap)) # append nonzero values
         angles.append(angle)
 
         if debug == "true1":
@@ -46,8 +46,8 @@ def main_projection(img, img_bw, angle_resolution, debug="false"):
     index_max_gol = np.argmax(how_many_values_golay)
     detected_angle = angles[index_max_zeros]
     detected_angle_gol = angles[index_max_gol]
-    print("detected_angle", detected_angle)
-    print("detected_angle", detected_angle_gol)
+    print("detected_angle by zeros: ", detected_angle)
+    print("detected_angle by savitzsky: ", detected_angle_gol)
     print("~~~~~~~~~~~~~~~~~~~~~~~~")
 
     img = draw_orientation(img, detected_angle_gol)
@@ -66,7 +66,6 @@ def vertical_proj(img_bw,  debug="false"):
     img_copy = np.where(img_copy > 0, 1, img_copy) # convert any pixel > 0, = 1
 
     vertical_proj = np.sum(img_copy, axis=0)  # detect the intesit of the white
-    # horinzontal_proj = np.sum(img_copy, axis=1)  # detect the intesit of the white
 
     thr_vert_proj = np.zeros(width)
     for k in range(0, width):
