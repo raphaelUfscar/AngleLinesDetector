@@ -56,14 +56,14 @@ def vertical_projection(img):
     # --------- Calculates the vertical projectior and apply the threshold
 
     vertical_proj = np.sum(img_copy, axis=0)  # detect the intesit of the white
-    thr_vert_proj = np.zeros(width)
+    zeros_thr = np.zeros(width)
     for k in range(0, width):
         if vertical_proj[k] > (0.9*height):
-            thr_vert_proj[k] = vertical_proj[k]
+            zeros_thr[k] = vertical_proj[k]
 
     # -------- Calculates the differencial of the threshold vertical projection
 
-    diff_thr_vert_proj = np.diff(thr_vert_proj, n=3)
+    diff_zeros_thr = np.diff(zeros_thr, n=3)
 
     # -------- Calculates the threshold for the differencial
 
@@ -71,14 +71,14 @@ def vertical_projection(img):
 
     diff_positive = []
     for ll in range(0, (width-3)):
-        if diff_thr_vert_proj[ll] > (1.5*height):
-            thr_diff[ll] = diff_thr_vert_proj[ll]
+        if diff_zeros_thr[ll] > (1.5*height):
+            thr_diff[ll] = diff_zeros_thr[ll]
             diff_positive.append(ll)
 
     diff_negative = []
     for m in range(0, (width-3)):
-        if diff_thr_vert_proj[m] < (-1.5*height):
-            thr_diff[m] = diff_thr_vert_proj[m]
+        if diff_zeros_thr[m] < (-1.5*height):
+            thr_diff[m] = diff_zeros_thr[m]
             diff_negative.append(m)
 
     # --------- Gets the position of the borders
@@ -108,7 +108,7 @@ def vertical_projection(img):
     # -------- Don't delete this section: Its evaluates feature extraction  #
     # plt.imshow(img_copy,cmap='gray')                                      #
     # plt.plot(vertical_proj,label='vertical proj')                         #
-    # plt.plot(thr_vert_proj,label='threshold')                             #
+    # plt.plot(zeros_thr,label='threshold')                             #
     # plt.plot(thr_diff,label='diff')                                       #
     # plt.legend()                                                          #
     # plt.show()                                                            #

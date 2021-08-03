@@ -20,9 +20,10 @@ load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/crop_row_detector/Output_Images/'
 
 #img_names = glob(os.path.join(load_path, 'pca_*.png'))  # Ants Path
-img_names = glob(os.path.join(load_path, 'cana_4.png'))  # Sugarcane Path
+#img_names = glob(os.path.join(load_path, 'cana_4.png'))  # Sugarcane Path
 #img_names = glob(os.path.join(load_path, 'debug_*.png'))  # Debug application
-#img_names = glob(os.path.join(load_path, 'article_*.png'))  # article for discipline
+img_names = glob(os.path.join(load_path, 'article_*.png'))  # article for discipline
+#img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 
 i = 0
 list_images = []
@@ -36,18 +37,19 @@ for fn in img_names:
     start_time = time.time()
     img = cv2.imread(fn)  # load images
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
+    [height, width, layer] = img.shape
+    print("height:", height, " width:", width)
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ EXPERIMENTAL SETUP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+    algorithm = "PROJECTION"
     # algorithm = "MIDDLE"
     # algorithm = "HOUGH"
     # algorithm = "PCA"
-    algorithm = "PROJECTION"
 
     stage = 1
-    [height, width, layer] = img.shape
-    print("height:", height, " width:", width)
+
     img = cv2.resize(img, (int(width/4), int(height/4)))
     [height, width, layer] = img.shape
     print("height:", height, " width:", width)
@@ -64,7 +66,9 @@ for fn in img_names:
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         if algorithm == "PROJECTION":
             angle_resolution = 1
-            second_stage, angle = projection.main_projection(img, first_stage, angle_resolution, debug="false")
+            #filter = "zeros"
+            filter = "savitzky"
+            second_stage, angle = projection.main_projection(img, first_stage, angle_resolution, filter, debug="false")
             list_angles.append(angle)
             final_stage = second_stage
             stage = "final"
@@ -98,22 +102,26 @@ for fn in img_names:
 # _______________________________________________________________________________________ #
 #            EVALUETED METRICS                                                            #
 # ----------------------------------------------------------------------------------------#
-mean_time = sum(time_process_imgs) / len(time_process_imgs)                               #
-print(" Processing time: %.3f seconds" % mean_time)                                       #
 angles_specialist = [98.6, 7.6, 83.4, 170, 96.5, 173.2, 98.6,  9.7, 172.5, 8.4,  170.9]   #
 data = list(zip(list_images, list_angles, angles_specialist))                             #
+
 accuracy = common.accuracy_calc(data)
+print("____________________________")                                                     #
 absolute = common.error_absolute(data)
+
+mean_time = sum(time_process_imgs) / len(time_process_imgs)                               #
+print(" Processing time: %.3f seconds" % mean_time)                                       #
 print("____________________________")                                                     #
 print("Average accuracy:", accuracy)                                                      #
 print("____________________________")                                                     #
-print("Average accuracy:", absolute)                                                      #
+print("Average Absolute Error:", absolute)                                                      #
+# ----------------------------------------------------------------------------------------#
 # ----------------------------------------------------------------------------------------#
 
 
-#     OOOOOO    O    O     OOO
+#     OOOOOO    O    O     OO
 #     OO        O    O     O  OO
 #     OO        O O  O     O    OO
 #     OOOO      O  O O     O    OO
-#     O         O   OO     O  OO
-#     OOOOOO    O    O     OOOO
+#     O0        O   OO     O  OO
+#     OOOOOO    O    O     OOO

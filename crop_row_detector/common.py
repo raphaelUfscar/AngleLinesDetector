@@ -72,12 +72,18 @@ def accuracy_calc(data_list):
 
     return sum(accur_vet) / len(data_list)
 
+# *****************************************************************************************
+# *****************************************************************************************
+
 def error_absolute(data_list):
     abs_vet = []
     for i in range(len(data_list)):
         observed = data_list[i][1]
         truth = data_list[i][2]
         diff = abs(observed - truth)
+        abs_vet.append(diff)
         print("Absolute error", data_list[i][0], ": ", diff)
 
-    return diff
+    std_dev = np.std(abs_vet)
+    print("std dev", std_dev)
+    return sum(abs_vet) / len(data_list)

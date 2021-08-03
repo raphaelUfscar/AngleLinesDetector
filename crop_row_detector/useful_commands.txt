@@ -36,7 +36,7 @@ This command use the Matlibplot to save a plot, like a line or another graph
 
 This command use the Numpy module to get a absolute array from other ones.
 
-->         diff_abs = np.absolute(diff_thr_vert_proj)
+->         diff_abs = np.absolute(diff_zeros_thr)
 
 *************************************************************************************
 *************************************************************************************
