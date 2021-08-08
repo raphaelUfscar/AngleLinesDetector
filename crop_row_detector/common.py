@@ -81,6 +81,10 @@ def error_absolute(data_list):
         observed = data_list[i][1]
         truth = data_list[i][2]
         diff = abs(observed - truth)
+        if (diff >= 90):
+            observed_adj = observed + 180
+            diff = abs(observed_adj - truth)
+            print("=========== absolute error > 90 ======================")
         abs_vet.append(diff)
         print("Absolute error", data_list[i][0], ": ", diff)
 

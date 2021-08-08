@@ -22,8 +22,8 @@ save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 #img_names = glob(os.path.join(load_path, 'pca_*.png'))  # Ants Path
 #img_names = glob(os.path.join(load_path, 'cana_4.png'))  # Sugarcane Path
 #img_names = glob(os.path.join(load_path, 'debug_*.png'))  # Debug application
-img_names = glob(os.path.join(load_path, 'article_*.png'))  # article for discipline
-#img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
+#img_names = glob(os.path.join(load_path, 'article_*.png'))  # article for discipline
+img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 
 i = 0
 list_images = []
@@ -102,19 +102,61 @@ for fn in img_names:
 # _______________________________________________________________________________________ #
 #            EVALUETED METRICS                                                            #
 # ----------------------------------------------------------------------------------------#
-angles_specialist = [98.6, 7.6, 83.4, 170, 96.5, 173.2, 98.6,  9.7, 172.5, 8.4,  170.9]   #
+print("n° imagens", i)
+angles_specialist = [169.9,
+                     18.1,
+                     172.5,
+                     98.6,
+                     7.6,
+                     174.4,
+                     98.6,
+                     169.6,
+                     96.5,
+                     139.6,
+                     170.9,
+                     45,
+                     177.3,
+                     170.1,
+                     168,
+                     171.3,
+                     177.9,
+                     139.6,
+                     175.7,
+                     169.7,
+                     18.1,
+                     83.4,
+                     176.5,
+                     52.1,
+                     42.6,
+                     162.2,
+                     172.9,
+                     19.9,
+                     170.9,
+                     170,
+                     149.8,
+                     8.4,
+                     9.7,
+                     135,
+                     173.2,
+                     171.3,
+                     37.9,
+                     175.7,
+                     170.9,
+                     85.2]
 data = list(zip(list_images, list_angles, angles_specialist))                             #
 
-accuracy = common.accuracy_calc(data)
+#  accuracy = common.accuracy_calc(data)
 print("____________________________")                                                     #
 absolute = common.error_absolute(data)
 
 mean_time = sum(time_process_imgs) / len(time_process_imgs)                               #
 print(" Processing time: %.3f seconds" % mean_time)                                       #
 print("____________________________")                                                     #
-print("Average accuracy:", accuracy)                                                      #
+#  print("Average accuracy:", accuracy)                                                      #
 print("____________________________")                                                     #
-print("Average Absolute Error:", absolute)                                                      #
+print("Average Absolute Error:", absolute)
+print("__________data__________________")
+print(data)
 # ----------------------------------------------------------------------------------------#
 # ----------------------------------------------------------------------------------------#
 
