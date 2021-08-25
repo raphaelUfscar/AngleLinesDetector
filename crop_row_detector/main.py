@@ -11,6 +11,8 @@ import projection
 import pandas as pd
 import numpy as np
 import time
+import matplotlib.pyplot as plt
+
 
 
 # **************** START APPLICATION *******************************************************
@@ -145,18 +147,22 @@ angles_specialist = [169.9,
                      85.2]
 data = list(zip(list_images, list_angles, angles_specialist))                             #
 
-#  accuracy = common.accuracy_calc(data)
 print("____________________________")                                                     #
-absolute = common.error_absolute(data)
-
 mean_time = sum(time_process_imgs) / len(time_process_imgs)                               #
 print(" Processing time: %.3f seconds" % mean_time)                                       #
-print("____________________________")                                                     #
+
+#print("____________________________")
 #  print("Average accuracy:", accuracy)                                                      #
+#  accuracy = common.accuracy_calc(data)
+
 print("____________________________")                                                     #
+absolute = common.error_absolute(data)
 print("Average Absolute Error:", absolute)
+
 print("__________data__________________")
 print(data)
+
+
 # ----------------------------------------------------------------------------------------#
 # ----------------------------------------------------------------------------------------#
 

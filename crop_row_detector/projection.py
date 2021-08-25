@@ -18,8 +18,8 @@ def main_projection(img, img_bw, angle_resolution, filter, debug="false"):
     angles = []
 
     #  -  -  -  -  -  -  -  -  -  -  -  -  -
-    for angle in range(0, 180, angle_resolution):
-        angle = angle/1
+    for angle in range(0, 1800, angle_resolution):
+        angle = angle/10
         img_rot = rotate_image(img_bw, angle)  # To do: why rotate returns gray scale?
         vet_thr = vertical_proj(img_rot, filter, debug)
 
@@ -151,7 +151,7 @@ def draw_orientation(img, angle):
     cv2.line(img, (int(width/2), int(height/2)), (int((width/2)+p), int(0)), (255, 0, 0), 10, cv2.LINE_AA)
     cv2.line(img, (int(width/2), int(height/2)), (int((width/2)-p), int(height)), (255, 0, 0), 10, cv2.LINE_AA)
 
-    cv2.putText(img, str(angle), center, cv2.FONT_HERSHEY_SIMPLEX, 3, (128, 0, 0), 10)
+    cv2.putText(img, str(angle), center, cv2.FONT_HERSHEY_SIMPLEX, 3, (0, 255, 255), 10)
 
     return img
 
