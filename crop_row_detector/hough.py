@@ -18,7 +18,8 @@ def find_lines(img, vows):
     cdst = cv.cvtColor(dst, cv.COLOR_GRAY2RGB)
 
     #  Standard Hough Line Transform
-    lines = cv.HoughLines(dst, 2, np.pi / 180, vows, None, 0, 0, -0.4*np.pi, 0.4*np.pi)
+#    lines = cv.HoughLines(dst, 2, np.pi / 180, vows, None, 0, 0, -0.4*np.pi, 0.4*np.pi)
+    lines = cv.HoughLines(dst, 2, np.pi / 180, vows, None, 0, 0)
 
     # Draw the lines
     if lines is not None:

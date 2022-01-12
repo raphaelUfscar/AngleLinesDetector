@@ -25,7 +25,7 @@ save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 #img_names = glob(os.path.join(load_path, 'cana_4.png'))  # Sugarcane Path
 #img_names = glob(os.path.join(load_path, 'debug_*.png'))  # Debug application
 #img_names = glob(os.path.join(load_path, 'article_*.png'))  # article for discipline
-img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
+img_names = glob(os.path.join(load_path, 'conf_086*.png'))  # article for discipline
 
 i = 0
 list_images = []
@@ -47,8 +47,8 @@ for fn in img_names:
 
     algorithm = "PROJECTION"
     # algorithm = "MIDDLE"
-    # algorithm = "HOUGH"
-    # algorithm = "PCA"
+    #algorithm = "HOUGH"
+    #algorithm = "PCA"
 
     stage = 1
 
@@ -59,7 +59,7 @@ for fn in img_names:
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ 1° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     if stage == 1:
-        first_stage = common.segmentation_prcs(img, 'EXCESS_GREEN', 'CROP', 1, 'false')
+        first_stage = common.segmentation_prcs(img, 'EXCESS_GREEN', 'CROP', 1, 'true')
         stage = 2
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -70,7 +70,7 @@ for fn in img_names:
             angle_resolution = 1
             #filter = "zeros"
             filter = "savitzky"
-            second_stage, angle = projection.main_projection(img, first_stage, angle_resolution, filter, debug="false")
+            second_stage, angle = projection.main_projection(img, first_stage, angle_resolution, filter, debug="true1")
             list_angles.append(angle)
             final_stage = second_stage
             stage = "final"
@@ -78,16 +78,17 @@ for fn in img_names:
         elif algorithm == "MIDDLE":
             slices = 20
             second_stage = tmd.split(first_stage, save_path, slices, 1, 'Teste_', img)
-            stage = 3
+            stage = "final"
 
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         elif algorithm == "PCA":
-            second_stage = pca.main_pca(img, first_stage)
+            final_stage = pca.main_pca(img, first_stage)
 
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         elif algorithm == "HOUGH":
-            vows = 15
-            third_stage = hough.find_lines(second_stage, vows)
+            vows = 200
+            final_stage = hough.find_lines(first_stage, vows)
+            stage = "final"
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ 3° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

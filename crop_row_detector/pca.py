@@ -33,7 +33,7 @@ def main_pca(src, bw, preprocess="true"):
     for i, c in enumerate(contours):
         area = cv2.contourArea(c)  # Calculate the area of each contour
         # Ignore contours that are too small or too large
-        if area < 1e3 or 1e6 < area:
+        if area < 1e3 or 1e4 < area:
             continue
         areas.append(area)
         cv2.drawContours(img_blk, contours, i, (0, 0, 255), 2)   # Draw each contour only for visualisation purposes

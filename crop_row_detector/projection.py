@@ -18,8 +18,8 @@ def main_projection(img, img_bw, angle_resolution, filter, debug="false"):
     angles = []
 
     #  -  -  -  -  -  -  -  -  -  -  -  -  -
-    for angle in range(0, 1800, angle_resolution):
-        angle = angle/10
+    for angle in range(0, 180, angle_resolution):
+        angle = angle/1
         img_rot = rotate_image(img_bw, angle)  # To do: why rotate returns gray scale?
         vet_thr = vertical_proj(img_rot, filter, debug)
 
@@ -31,7 +31,7 @@ def main_projection(img, img_bw, angle_resolution, filter, debug="false"):
             how_many_zeros.append(np.count_nonzero(zeros_wrap == 0))  # append zeros qtts
         if (filter == "savitzky"):
             savitzky_wrap = np.take(vet_thr, range(half_len-quarter_len, half_len+quarter_len))
-            how_many_savitzky.append(np.count_nonzero(savitzky_wrap)) # append nonzero values
+            how_many_savitzky.append(np.count_nonzero(savitzky_wrap)) # append nonzero qtts
 
         angles.append(angle)
 
@@ -47,7 +47,7 @@ def main_projection(img, img_bw, angle_resolution, filter, debug="false"):
             plt.ylabel('Soil Predominance [pixel]')
             plt.plot(angles, how_many_zeros, label='zeros')
         if (filter == "savitzky"):
-            plt.title('Variance by Filter Savitzy-Golay')
+            plt.title('Variance of Pixel Accumulation Filtered by Savitzky-Golay')
             plt.ylabel('Variance')
             plt.plot(angles, how_many_savitzky)
         plt.legend()
@@ -64,7 +64,7 @@ def main_projection(img, img_bw, angle_resolution, filter, debug="false"):
 
     img = draw_orientation(img, detected_angle)
     if debug == "true":
-        sptools.img_show(img, "circle")
+        sptools.img_show(img, "Orientation Detected")
     return [img, detected_angle]
 
 
@@ -104,11 +104,11 @@ def vertical_proj(img_bw, filter, debug="false"):
         plt.subplot(122)
         plt.xlabel('Width [pixels]')
         plt.ylabel('Sum of vertical pixels')
-        plt.plot(vertical_proj, label='vertical proj')
+        plt.plot(vertical_proj, label='vertical projection')
         if (filter == "zeros"):
             plt.plot(zeros_thr, 'r', label='thresholded')
         if (filter == "savitzky"):
-            plt.plot(savizky_thr, label='deriv2')
+            plt.plot(savizky_thr, label='Filtered')
         plt.legend()
         plt.show()
 

@@ -75,6 +75,7 @@ def accuracy_calc(data_list):
 # *****************************************************************************************
 # *****************************************************************************************
 
+
 def error_absolute(data_list):
     abs_vet = []
     for i in range(len(data_list)):
@@ -91,10 +92,10 @@ def error_absolute(data_list):
     std_dev = np.std(abs_vet)
     print("std dev", std_dev)
 
-    green_diamond = dict(markerfacecolor='g', marker='D')
-    fig1, ax1 = plt.subplots()
-    ax1.set_title('Absolute angle error')
-    ax1.boxplot(abs_vet, flierprops=green_diamond)
-    plt.show()
+#    green_diamond = dict(markerfacecolor='g', marker='D')
+#    fig1, ax1 = plt.subplots()
+#    ax1.set_title('Absolute angle error')
+#    ax1.boxplot(abs_vet, flierprops=green_diamond)
+#    plt.show()
 
     return sum(abs_vet) / len(data_list)
