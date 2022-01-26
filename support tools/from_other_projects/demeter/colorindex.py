@@ -5,7 +5,8 @@ Função: Color and vegetation index functions
 Última alteração: 13/11/2020
 """
 
-
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 
 import cv2
 import numpy as np
@@ -347,7 +348,7 @@ def ExG(img, adjust='clip'):
     b = mat[:, :, 2]
 
     # Index calculation
-    img_ExG = (2 * g - r - b)
+    img_ExG = 2 * g - r - b
 
     # Image output conditioning
     img_ExG = image_adjustment(img_ExG, adjust)
@@ -407,12 +408,12 @@ def ExGR(img, adjust='clip'):
     b = mat[:, :, 2]
 
     # Index calculation
-    img_ExGR = (3 * g - 2.3 * r - b)
+    img_ExGR = 3 * g - 2.3 * r - b
 
     # Image output conditioning
     img_ExGR = image_adjustment(img_ExGR, adjust)
 
-    return img_ExGR*255
+    return img_ExGR
 
 
 # ~~~~~~~~~~~~~~~~~~Colour Index of Vegetation Extraction - CIVE~~~~~~~~~~~~~~~~~~~

@@ -9,9 +9,9 @@ import cv2
 import matplotlib.pyplot as plt
 from skimage.segmentation import mark_boundaries
 from fast_slic import Slic
-#from numba import jit
+from numba import jit
 import numpy as np
-from demeter import metadata
+from core.demeter import metadata
 
 
 def __version__():
@@ -134,7 +134,7 @@ def fast_slic(image, n_segments=100, compactness=10.0, sigma=0, convert2lab=True
 # Given a reference image and the super pixel map image, the function returns relevant information of each super pixel
 # >> box - that contain each SP bounding box coordinate
 # >> sp_img_vector - an image vector of each SuperPixel
-#@jit
+@jit
 def sp_slicer(image, segments, box_only=False):
     (length, height, depth) = image.shape
 
@@ -187,7 +187,7 @@ def sp_slicer(image, segments, box_only=False):
 # Given a reference image and the super pixel map image, the function returns relevant information of each super pixel
 # >> box - that contain each SP bounding box coordinate
 # >> sp_mask_vector - an image mask vector of each SuperPixel
-#@jit
+@jit
 def sp_mask(segments, box_only=False):
     (length, height) = segments.shape
 

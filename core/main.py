@@ -1,111 +1,176 @@
-"""
-Criado por: Ivan Perissini
-Data: 09/06/2020
-Função: Codigo para integração dos módulos e desenvolvimento base do programa
-Última alteração:
-"""
 
-from core.demeter import sptools as spt
-from core.demeter import mltools as mlt
-from core.demeter import metadata
-from core.demeter import dbtools as dbt
-from core.demeter import descriptors as info
-from core.demeter import parameters
-from core.demeter import colorindex
-from core.demeter import results
-import matplotlib.pyplot as plt
-import time
-from datetime import datetime
 import cv2
-import numpy as np
-import pandas as pd
+from glob import glob
 import os
-import math
-from joblib import dump, load
-import matplotlib.colors as mcolors
-from sklearn.ensemble import RandomForestClassifier
-from sklearn import svm
-
-# #================================ MAIN CODE ======================================
-
-# #----------------------CODE TO PRE PROCESS THE IMAGENS---------------------
-# img_directory = "D:/Drive/PROFISSIONAL/Projeto Drone/Banco de dados/Imagens/Imagens Drone/Selecionadas3/"
-# img_directory = r"D:\\Drive\\PROFISSIONAL\\Projeto Drone\\Banco de dados\\Imagens\\Imagens Drone\\Selecionadas3\\"
-# out_dir = img_directory + r'output\\'
-# # img_list = ['PRE_III_ 3_R1.JPG', 'teste.JPG', 'POS_I_1_R1.JPG']
-# img_list = ['T_POS_IV_1_R1.JPG', 'T_PRE_II_ 1_R3.JPG']
-# # img_list = ['D_4_A_100M.JPG', 'D_6_B_120M_PRE.JPG']
-
-# for img_name in img_list:
-#     img_path = img_directory + img_name
-#     dbt.image_db(img_path, out_dir, debug=True)
-
-# img_db_dir = out_dir
-
-# img = spt.img_read(img_directory + img_list[1])
-# spt.img_show_share(img4=img, img3=img, img2=img, img1=img, share=True)
-
-# for img_name in img_list:
-#     img_path = img_directory + img_name
-#     db_path = img_db_dir + img_name + '.csv'
-#     print(db_path)
-#     img_label, img_out, img_class = dbt.img_test(image_path=img_path,
-#                                                  database_path=db_path,
-#                                                  model_name='RF_1596561713',
-#                                                  debug=True,
-#                                                  save=False)
+import tmd
+from demeter import sptools
+import common
+import hough
+import pca
+import projection
+import pandas as pd
+import numpy as np
+import time
+import matplotlib.pyplot as plt
 
 
-# # # # # # # # # # # #
-# # # PARKING LOT # # #
-# # # # # # # # # # # #
 
-# # -------------------CODE TO EVALUATE FEATURES -------------------
+# **************** START APPLICATION *******************************************************
+# ******************************************************************************************
 
-# db_name = 'bloco'
-# db_name = 'bloco_cat'
-# db_dir = r'D:\\Demeter Banco de imagens\\Testes\\Cor\\'
-# db_path = db_dir + db_name + '.csv'
-# db_data = pd.read_csv(db_path, delimiter=';')
-#
-# mlt.descriptor_evaluation(db_data, n_features=5)
+load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Input_Images/'
+save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Output_Images/'
 
-# # # -------------------CODE TO TRAIN THE MODELS -------------------
-# model = RandomForestClassifier(n_estimators=10, random_state=20, max_depth=6)
-# model = mlt.train_model(model, X_train, y_train, model_name='RF', save_model=False)
-# mlt.model_metrics(model, X_test, y_test)
-# # mlt.model_show_tree(model, X_train, n_tree=3, output_path='results/trees/')
+#img_names = glob(os.path.join(load_path, 'pca_*.png'))  # Ants Path
+#img_names = glob(os.path.join(load_path, 'cana_4.png'))  # Sugarcane Path
+#img_names = glob(os.path.join(load_path, 'debug_*.png'))  # Debug application
+#img_names = glob(os.path.join(load_path, 'article_*.png'))  # article for discipline
+img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 
-# # ------------------- CODE TO EVALUATE MULTIPLE IMAGES -------------------
-# # # PHASE 1
-# img_list = ['im_extra_001.JPG', 'im_Outro_001.JPG', 'im_Outro_002.JPG', 'im_Outro_003.JPG',
-#             'im10_001.JPG', 'im10_002.JPG', 'im10_003.JPG', 'im10_004.JPG', 'im10_005.JPG', 'im10_006.JPG',
-#             'im30_001.JPG', 'im30_002.JPG', 'im30_003.JPG', 'im30_004.JPG', 'im30_005.JPG',
-#             'teste1.JPG', 'teste2.JPG', 'teste3.JPG', 'teste4.JPG', 'teste5.JPG']
-#
-# img_directory = r'D:\\Drive\\PROFISSIONAL\\Projeto Drone\\Imagens\\Imagens Drone\\Selecionadas\\'
-# img_db_dir = r'C:\\Projetos\\Demeter\\codes\\core\\database\\Output\\Imagens\\'
+i = 0
+list_images = []
+list_angles = []
+time_process_imgs = []
+for fn in img_names:
+    base = os.path.basename(fn)
+    file_name = (os.path.splitext(base)[0])
+    list_images.append(file_name)
+    print("************ NEW IMAGE", file_name, "****************************")
+    start_time = time.time()
+    img = cv2.imread(fn)  # load images
+    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
+    [height, width, layer] = img.shape
+    print("height:", height, " width:", width)
 
-# # # PHASE 2
-# img_list = ['POS IV - 2.JPG', 'POS II - 2.JPG', 'pos-V-1.JPG', 'POS-V-3.JPG', 'PRE I - 1.JPG',
-#             'pre-I-1.JPG', 'pre-I-4.JPG', 'PRE-III- 4.JPG']
-#
-# img_directory = r'D:\\Drive\\PROFISSIONAL\\Projeto Drone\\Imagens\\Imagens Drone\\Selecionadas2\\'
-# img_db_dir = r'C:\\Projetos\\Demeter\\codes\\core\\database\\Output2\\2000\\'
+    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # ~~~~~~~~~~~~ EXPERIMENTAL SETUP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-# # selected_img = [img_list[0]]  # Modo manual
-# selected_img = img_list  # Modo lista
-#
-# for img_name in selected_img:
-#     print(img_name)
-#     img_path = img_directory + img_name
-#     db_path = img_db_dir + img_name + '.csv'
-#     img_label, img_out, img_class = dbt.img_test(image_path=img_path,
-#                                                  database_path=db_path,
-#                                                  # model_name='model_29_07_2020_H10_52',
-#                                                  model_name='RF_1596561713',
-#                                                  debug=True,
-#                                                  save=True)
-#
-# spt.img_show(img_label)
-# spt.img_show(img_out)
+    algorithm = "PROJECTION"
+    # algorithm = "MIDDLE"
+    #algorithm = "HOUGH"
+    #algorithm = "PCA"
+
+    stage = 1
+
+    img = cv2.resize(img, (int(width/4), int(height/4)))
+    [height, width, layer] = img.shape
+    print("height:", height, " width:", width)
+
+    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # ~~~~~~~~~~~~ 1° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    if stage == 1:
+        first_stage = common.segmentation_prcs(img, 'EXCESS_GREEN', 'CROP', 1, 'false')
+        stage = 2
+
+    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # ~~~~~~~~~~~~ 2° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    if stage == 2:
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        if algorithm == "PROJECTION":
+            angle_resolution = 1
+            #filter = "zeros"
+            filter = "savitzky"
+            second_stage, angle = projection.main_projection(img, first_stage, angle_resolution, filter, debug="false")
+            list_angles.append(angle)
+            final_stage = second_stage
+            stage = "final"
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        elif algorithm == "MIDDLE":
+            slices = 20
+            second_stage = tmd.split(first_stage, save_path, slices, 1, 'Teste_', img)
+            stage = "final"
+
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        elif algorithm == "PCA":
+            final_stage = pca.main_pca(img, first_stage)
+
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        elif algorithm == "HOUGH":
+            vows = 200
+            final_stage = hough.find_lines(first_stage, vows)
+            stage = "final"
+
+    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # ~~~~~~~~~~~~ 3° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # ~~~~~~~~~~~~ FINAL STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    if stage == "final":
+        time_img = time.time() - start_time
+        time_process_imgs.append(time_img)
+        cv2.imwrite(save_path + file_name + '_%02i.png' % i, cv2.cvtColor(final_stage, cv2.COLOR_RGB2BGR))
+        #sptools.img_show(final_stage, file_name)
+    i += 1
+
+# _______________________________________________________________________________________ #
+#            EVALUETED METRICS                                                            #
+# ----------------------------------------------------------------------------------------#
+print("n° imagens", i)
+angles_specialist = [169.9,
+                     18.1,
+                     172.5,
+                     98.6,
+                     7.6,
+                     174.4,
+                     98.6,
+                     169.6,
+                     96.5,
+                     139.6,
+                     170.9,
+                     45,
+                     177.3,
+                     170.1,
+                     168,
+                     171.3,
+                     177.9,
+                     139.6,
+                     175.7,
+                     169.7,
+                     18.1,
+                     83.4,
+                     176.5,
+                     52.1,
+                     42.6,
+                     162.2,
+                     172.9,
+                     19.9,
+                     170.9,
+                     170,
+                     149.8,
+                     8.4,
+                     9.7,
+                     135,
+                     173.2,
+                     171.3,
+                     37.9,
+                     175.7,
+                     170.9,
+                     85.2]
+data = list(zip(list_images, list_angles, angles_specialist))                             #
+
+print("____________________________")                                                     #
+mean_time = sum(time_process_imgs) / len(time_process_imgs)                               #
+print(" Processing time: %.3f seconds" % mean_time)                                       #
+
+#print("____________________________")
+#  print("Average accuracy:", accuracy)                                                      #
+#  accuracy = common.accuracy_calc(data)
+
+print("____________________________")                                                     #
+absolute = common.error_absolute(data)
+print("Average Absolute Error:", absolute)
+
+print("__________data__________________")
+print(data)
+
+
+# ----------------------------------------------------------------------------------------#
+# ----------------------------------------------------------------------------------------#
+
+
+#     OOOOOO    O    O     OO
+#     OO        O    O     O  OO
+#     OO        O O  O     O    OO
+#     OOOO      O  O O     O    OO
+#     O0        O   OO     O  OO
+#     OOOOOO    O    O     OOO

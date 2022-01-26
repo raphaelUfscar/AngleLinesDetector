@@ -50,7 +50,7 @@ def main_projection(img, img_bw, angle_resolution, filter, debug="false"):
             plt.title('Variance of Pixel Accumulation Filtered by Savitzky-Golay')
             plt.ylabel('Variance')
             plt.plot(angles, how_many_savitzky)
-        plt.legend()
+        # plt.legend()
         plt.show()
 
     if (filter == "zeros"):
