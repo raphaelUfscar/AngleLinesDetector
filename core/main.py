@@ -2,16 +2,16 @@
 import cv2
 from glob import glob
 import os
-import tmd
-from demeter import sptools
-import common
-import hough
-import pca
-import projection
+import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
 import time
-import matplotlib.pyplot as plt
+from demeter import sptools
+import projection
+import common
+import pca
+import hough
+import tmd
 
 
 
@@ -67,12 +67,11 @@ for fn in img_names:
     if stage == 2:
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         if algorithm == "PROJECTION":
-            angle_resolution = 1
+            angle_resolution = 1 # degrees
             #filter = "zeros"
             filter = "savitzky"
-            second_stage, angle = projection.main_projection(img, first_stage, angle_resolution, filter, debug="false")
+            final_stage, angle = projection.main_projection(img, first_stage, angle_resolution, filter, debug="false")
             list_angles.append(angle)
-            final_stage = second_stage
             stage = "final"
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         elif algorithm == "MIDDLE":
@@ -90,8 +89,6 @@ for fn in img_names:
             final_stage = hough.find_lines(first_stage, vows)
             stage = "final"
 
-    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    # ~~~~~~~~~~~~ 3° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # ~~~~~~~~~~~~ FINAL STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -105,61 +102,24 @@ for fn in img_names:
 # _______________________________________________________________________________________ #
 #            EVALUETED METRICS                                                            #
 # ----------------------------------------------------------------------------------------#
-print("n° imagens", i)
-angles_specialist = [169.9,
-                     18.1,
-                     172.5,
-                     98.6,
-                     7.6,
-                     174.4,
-                     98.6,
-                     169.6,
-                     96.5,
-                     139.6,
-                     170.9,
-                     45,
-                     177.3,
-                     170.1,
-                     168,
-                     171.3,
-                     177.9,
-                     139.6,
-                     175.7,
-                     169.7,
-                     18.1,
-                     83.4,
-                     176.5,
-                     52.1,
-                     42.6,
-                     162.2,
-                     172.9,
-                     19.9,
-                     170.9,
-                     170,
-                     149.8,
-                     8.4,
-                     9.7,
-                     135,
-                     173.2,
-                     171.3,
-                     37.9,
-                     175.7,
-                     170.9,
-                     85.2]
-data = list(zip(list_images, list_angles, angles_specialist))                             #
-
-print("____________________________")                                                     #
-mean_time = sum(time_process_imgs) / len(time_process_imgs)                               #
-print(" Processing time: %.3f seconds" % mean_time)                                       #
+print("                                                  ")
+print("                                                  ")
+print("======== End of Processing =======================")
+print(" n° imagens", i)
+data = list(zip(list_images, list_angles, common.angles_specialist_list()))
+mean_time = sum(time_process_imgs) / len(time_process_imgs)
+print(" Processing time: %.3f seconds" % mean_time)
+print("===================================================")
 
 #print("____________________________")
-#  print("Average accuracy:", accuracy)                                                      #
+#  print("Average accuracy:", accuracy)
 #  accuracy = common.accuracy_calc(data)
 
-print("____________________________")                                                     #
-absolute = common.error_absolute(data)
-print("Average Absolute Error:", absolute)
-
+# print("____________________________")
+# absolute = common.error_absolute(data)
+# print("Average Absolute Error:", absolute)
+print("                                                  ")
+print("                                                  ")
 print("__________data__________________")
 print(data)
 
