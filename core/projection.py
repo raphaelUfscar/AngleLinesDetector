@@ -12,7 +12,7 @@ from scipy.signal import savgol_filter
 # *****************************************************************************************
 
 
-def main_projection(img, img_bw, angle_resolution, filter, debug="false"):
+def main_projection(img, img_bw, angle_resolution, filter, coordinates, debug="false"):
     how_many_zeros = []
     how_many_savitzky = []
     angles = []
@@ -33,7 +33,19 @@ def main_projection(img, img_bw, angle_resolution, filter, debug="false"):
             savitzky_wrap = np.take(vet_thr, range(half_len-quarter_len, half_len+quarter_len))
             how_many_savitzky.append(np.count_nonzero(savitzky_wrap)) # append nonzero qtts
 
-        angles.append(angle)
+
+        #--------------------------------------
+        if coordinates == "0to180Right":
+            angles.append(angle)
+
+        #--------------------------------------
+        elif coordinates == "-90to90Front":
+            if angle <= 90:
+                angles.append(angle)
+            elif angle > 90:
+                angles.append(angle-180)
+        #--------------------------------------
+
 
         if debug == "true1":
             print("Angle: %d°" % (angle))
