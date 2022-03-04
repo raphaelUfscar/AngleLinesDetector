@@ -79,23 +79,23 @@ def accuracy_calc(data_list):
 
 def error_absolute(data_list):
     abs_vet = []
-
     for i in range(len(data_list)):
-        observed = data_list[i][0][1]
-        truth = data_list[i][1]
+        observed = data_list[i][1]
+        truth = data_list[i][2]
         diff = round(abs(observed - truth),3)
         abs_vet.append(diff)
         print(data_list[i][0], '@', data_list[i][1], "| ", diff)
+
 
     std_dev = round(np.std(abs_vet),3)
     print("---------------------------------")
     print("---> STD DEV", std_dev)
 
-    green_diamond = dict(markerfacecolor='g', marker='D')
-    fig1, ax1 = plt.subplots()
-    ax1.set_title('Absolute angle error')
-    ax1.boxplot(abs_vet, flierprops=green_diamond)
-    plt.show()
+    #green_diamond = dict(markerfacecolor='g', marker='D')
+    #fig1, ax1 = plt.subplots()
+    #ax1.set_title('Absolute angle error')
+    #ax1.boxplot(abs_vet, flierprops=green_diamond)
+    #plt.show()
 
     return round(sum(abs_vet) / len(data_list),3)
 
@@ -103,4 +103,16 @@ def error_absolute(data_list):
 # *****************************************************************************************
 # *****************************************************************************************
 
+def save_results_to_csv(data_list):
+    arrayFig = []
+    arrayAngleAlg = []
+    arrayAngleSpe = []
+    arraySBU = []
+    for i in range(len(data_list)):
+        arrayFig.append(data_list[i][0][0])
+        arrayAngleAlg.append(data_list[i][0][1])
+        arrayAngleSpe.append(data_list[i][1])
+        arraySBU.append(data_list[i][2])
 
+    newList = list(zip(arrayFig,arrayAngleAlg,arrayAngleSpe,arraySBU))
+    np.savetxt('final_results.csv',newList,fmt='%s',delimiter=',')

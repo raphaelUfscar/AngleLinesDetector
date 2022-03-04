@@ -73,7 +73,7 @@ for fn in load_labelings:
             line_len = np.sqrt(np.square(x2 - x1)+ np.square(y2 - y1))
             #print(line_len)
 
-            if line_len > 100:
+            if line_len > 200:
                 #--------------------------------------
                 if reference == "0to180Right":
                     angle = 90 + np.arctan(alfa1)*(180/np.pi)
@@ -100,13 +100,14 @@ for fn in load_labelings:
 
     figures = df["figure"].str.split(".", n = 1, expand = True)
     angle_avg = df['Average']
-    data_local = list(zip(figures[0].T, angle_avg.T))
+    warn_list = df['Warning List']
+    data_local = list(zip(figures[0].T, angle_avg.T,warn_list.T))
     data_Local_ordered = natsorted(data_local)
 
     list_gt.append(data_Local_ordered)
 
-    print(file_name)
     print("========================================")
+    print(file_name)
     print("Total of Images",len(data_Local_ordered))
     print("========================================")
     print(data_Local_ordered)
@@ -132,21 +133,27 @@ for af in range(0,len(list_gt[0])):
 array_data_0 = []
 array_data_1 = []
 array_data_2 = []
+array_warn_0 = []
+array_warn_1 = []
+array_warn_2 = []
 for a in range(0,len(list_gt)):
     for ag in range(0,len(list_gt[0])):
         if a == 0:
             array_data_0.append(list_gt[a][ag][1])
+            array_warn_0.append(list_gt[a][ag][2])
         elif a == 1:
             array_data_1.append(list_gt[a][ag][1])
+            array_warn_1.append(list_gt[a][ag][2])
         elif a == 2:
             array_data_2.append(list_gt[a][ag][1])
+            array_warn_2.append(list_gt[a][ag][2])
 
 
-#print(array_data_0)
-#print(array_data_1)
-#print(array_data_2)
+#print(array_warn_0)
+#print(array_warn_1)
+#print(array_warn_2)
 
-trylist = list(zip(array_figures,array_data_0,array_data_1,array_data_2))
+trylist = list(zip(array_figures,array_data_0,array_data_1,array_data_2,array_warn_0,array_warn_1,array_warn_2))
 #print(trylist)
 np.savetxt('all_ground_truth.csv',trylist,fmt='%s',delimiter=',')
 
@@ -156,21 +163,45 @@ np.savetxt('all_ground_truth.csv',trylist,fmt='%s',delimiter=',')
 #========================================================================================
 #========================================================================================
 
-gt_global_df = pd.read_csv('all_ground_truth.csv', sep=',', header=None, names = load_labelings)
-
+gt_global_df = pd.read_csv('all_ground_truth.csv', sep=',', header=None)
 row1, col1 = gt_global_df.shape
+
+colnames = ['figures',load_labelings[0],load_labelings[1],load_labelings[2]]
+for hd in range (0, (col1-len(colnames))):
+    colnames.append('warn%i'% hd)
+
+gt_global_df.columns = colnames
+
 gt_global_df['Std Deviation'] = None
+gt_global_df['Mean'] = None
+gt_global_df['ShouldBeUsed?'] = None
 indexStdGlobal = gt_global_df.columns.get_loc('Std Deviation')
+indexMeanGlobal = gt_global_df.columns.get_loc('Mean')
+indexSBU = gt_global_df.columns.get_loc('ShouldBeUsed?')
+indexWarn_0 = gt_global_df.columns.get_loc('warn0')
+indexWarn_1 = gt_global_df.columns.get_loc('warn1')
+indexWarn_2 = gt_global_df.columns.get_loc('warn2')
 
 for nn in range(0,row1):
     array_gt_global = []
-    array_gt_global.append(gt_global_df.iat[nn,0])
+    sumSBU = 0
     array_gt_global.append(gt_global_df.iat[nn,1])
     array_gt_global.append(gt_global_df.iat[nn,2])
-    print(array_gt_global)
+    array_gt_global.append(gt_global_df.iat[nn,3])
+    #print(array_gt_global)
     gt_global_df.iat[nn,indexStdGlobal] = round(np.std(array_gt_global),3)
-    #gt_global_df.iat[nn,indexStdGlobal] = 1
-
+    gt_global_df.iat[nn,indexMeanGlobal] = round(np.mean(array_gt_global),3)
+    if (gt_global_df.iat[nn,indexWarn_0] == 'yes'):
+        sumSBU += 1
+    if (gt_global_df.iat[nn,indexWarn_1] == 'yes'):
+        sumSBU += 1
+    if (gt_global_df.iat[nn,indexWarn_2] == 'yes'):
+        sumSBU += 1
+    if sumSBU == 1:
+        if (gt_global_df.iat[nn,indexStdGlobal] > 1):
+            gt_global_df.iat[nn,indexSBU] = 'no'
+    if sumSBU >= 2:
+        gt_global_df.iat[nn,indexSBU] = 'no'
 
 
 print(gt_global_df)
