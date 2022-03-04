@@ -1,92 +1,177 @@
 # This Python file uses the following encoding: utf-8
 import sys
+from glob import glob
+import os
 import numpy as np
 import csv
 import pandas as pd
 from natsort import natsorted
 
 
+# **************** START APPLICATION *******************************************************
+# ******************************************************************************************
 
+load_labelings = glob(os.path.join('label_*.csv'))  # Ants Path
 
-#==================================================================
-# Reads raw csv, inserts the header, address the index
+n_files = len(load_labelings)
+list_gt = []
+i = 0
+for fn in load_labelings:
+    base = os.path.basename(fn)
+    file_name = (os.path.splitext(base)[0])
 
-df = pd.read_csv('label_jones.csv', sep=',', header=None, names = list(range(0,54)))
-row, col = df.shape
+    #==================================================================
+    # Reads raw csv, inserts the header, address the index
 
-nameCol = ['setName','object','user','date','figure','nLines']
-for header in range (0, (col-len(nameCol))):
-    nameCol.append('data%i'% header)
+    df = pd.read_csv(fn, sep=',', header=None, names = list(range(0,54)))
+    row, col = df.shape
 
-df.columns = nameCol
+    nameCol = ['setName','object','user','date','figure','nLines']
+    for header in range (0, (col-len(nameCol))):
+        nameCol.append('data%i'% header)
 
-index_nLines = df.columns.get_loc('nLines')
-col_nLines = df['nLines']
-max_lines = np.max(col_nLines)
+    df.columns = nameCol
 
-for cc in range(0,max_lines):
+    index_nLines = df.columns.get_loc('nLines')
+    col_nLines = df['nLines']
+    max_lines = np.max(col_nLines)
+
+    for cc in range(0,max_lines):
+        # creation new column
+        df['Ang_%i' % cc] = None
+
     # creation new column
-    df['Ang_%i' % cc] = None
-
-# creation new column
-df['Average'] = None
-df['Std Deviation'] = None
-df['Warning List'] = None
+    df['Average'] = None
+    df['Std Deviation'] = None
+    df['Warning List'] = None
 
 
-index_average = df.columns.get_loc('Average')
-index_std = df.columns.get_loc('Std Deviation')
-index_wl = df.columns.get_loc('Warning List')
+    index_average = df.columns.get_loc('Average')
+    index_std = df.columns.get_loc('Std Deviation')
+    index_wl = df.columns.get_loc('Warning List')
 
-#==================================================================
-# Calculates each angle of the nLines
-#==================================================================
+    #==================================================================
+    # Calculates each angle of the nLines
+    #==================================================================
 
-# - - - - Choose the coordinates system - - - - - - - -
-#reference = "0to180Right"
-reference = "-90to90Front"
-
-
-list_angle = []
-for n in range(0, row):
-    nLines = df.iat[n,index_nLines]
-    angle_elem = []
-    for line in range(1,nLines+1):
-        x1 = df.iat[n, 4 * line + 2]
-        y1 = df.iat[n, 4 * line + 3]
-        x2 = df.iat[n, 4 * line + 4]
-        y2 = df.iat[n, 4 * line + 5]
-
-        alfa1 = (y2 - y1)/(x2 - x1)
-
-        #--------------------------------------
-        if reference == "0to180Right":
-            angle = 90 + np.arctan(alfa1)*(180/np.pi)
-
-        #--------------------------------------
-        elif reference == "-90to90Front":
-            angle = np.arctan(alfa1)*(180/np.pi)
-            if angle < 0:
-                angle = + (angle + 90)
-            else:
-                angle = (angle - 90)
-
-        #--------------------------------------
-        angle_elem.append(angle)
-        df.iat[n,(index_nLines + (4 * max_lines) + line)] = round(angle,2)
-    df.iat[n,index_average] = round(np.mean(angle_elem),2)
-    df.iat[n,index_std] = round(np.std(angle_elem),2)
-    if df.iat[n,index_std] > 2.5:
-        df.iat[n,index_wl] =  "yes"
+    # - - - - Choose the coordinates system - - - - - - - -
+    #reference = "0to180Right"
+    reference = "-90to90Front"
 
 
-vet = df['Average']
-figures = df["figure"].str.split(".", n = 1, expand = True)
-#print(figures)
-data = list(zip(figures[0].T, vet.T))
-data_ordered = natsorted(data)
+    list_angle = []
+    for n in range(0, row):
+        nLines = df.iat[n,index_nLines]
+        angle_elem = []
+        for line in range(1,nLines+1):
+            x1 = df.iat[n, 4 * line + 2]
+            y1 = df.iat[n, 4 * line + 3]
+            x2 = df.iat[n, 4 * line + 4]
+            y2 = df.iat[n, 4 * line + 5]
 
-print(data)
+            alfa1 = (y2 - y1)/(x2 - x1)
+            line_len = np.sqrt(np.square(x2 - x1)+ np.square(y2 - y1))
+            #print(line_len)
 
-df.to_csv('labeled_full_analyses.csv')
-np.savetxt('ground_truth.csv',data_ordered,fmt='%s',delimiter=',')
+            if line_len > 100:
+                #--------------------------------------
+                if reference == "0to180Right":
+                    angle = 90 + np.arctan(alfa1)*(180/np.pi)
+
+                #--------------------------------------
+                elif reference == "-90to90Front":
+                    angle = np.arctan(alfa1)*(180/np.pi)
+                    if angle < 0:
+                        angle = + (angle + 90)
+                    else:
+                        angle = (angle - 90)
+
+                #--------------------------------------
+                angle_elem.append(angle)
+                df.iat[n,(index_nLines + (4 * max_lines) + line)] = round(angle,2)
+
+
+
+        df.iat[n,index_average] = round(np.mean(angle_elem),2)
+        df.iat[n,index_std] = round(np.std(angle_elem),2)
+        if df.iat[n,index_std] > 2.5:
+            df.iat[n,index_wl] =  "yes"
+
+
+    figures = df["figure"].str.split(".", n = 1, expand = True)
+    angle_avg = df['Average']
+    data_local = list(zip(figures[0].T, angle_avg.T))
+    data_Local_ordered = natsorted(data_local)
+
+    list_gt.append(data_Local_ordered)
+
+    print(file_name)
+    print("========================================")
+    print("Total of Images",len(data_Local_ordered))
+    print("========================================")
+    print(data_Local_ordered)
+
+    df.to_csv('full_analyse_%s.csv' % file_name)
+    i += 1
+
+print("")
+print("")
+print("")
+print("*************************************************")
+print("*************************************************")
+print("Were reads %i" %i, "files")
+print("*************************************************")
+print("*************************************************")
+
+
+array_figures = []
+for af in range(0,len(list_gt[0])):
+    array_figures.append(list_gt[0][af][0])
+#print(array_figures)
+
+array_data_0 = []
+array_data_1 = []
+array_data_2 = []
+for a in range(0,len(list_gt)):
+    for ag in range(0,len(list_gt[0])):
+        if a == 0:
+            array_data_0.append(list_gt[a][ag][1])
+        elif a == 1:
+            array_data_1.append(list_gt[a][ag][1])
+        elif a == 2:
+            array_data_2.append(list_gt[a][ag][1])
+
+
+#print(array_data_0)
+#print(array_data_1)
+#print(array_data_2)
+
+trylist = list(zip(array_figures,array_data_0,array_data_1,array_data_2))
+#print(trylist)
+np.savetxt('all_ground_truth.csv',trylist,fmt='%s',delimiter=',')
+
+#========================================================================================
+#========================================================================================
+#==================      WORK ON GROUND TRUTH GLOBAL     ================================
+#========================================================================================
+#========================================================================================
+
+gt_global_df = pd.read_csv('all_ground_truth.csv', sep=',', header=None, names = load_labelings)
+
+row1, col1 = gt_global_df.shape
+gt_global_df['Std Deviation'] = None
+indexStdGlobal = gt_global_df.columns.get_loc('Std Deviation')
+
+for nn in range(0,row1):
+    array_gt_global = []
+    array_gt_global.append(gt_global_df.iat[nn,0])
+    array_gt_global.append(gt_global_df.iat[nn,1])
+    array_gt_global.append(gt_global_df.iat[nn,2])
+    print(array_gt_global)
+    gt_global_df.iat[nn,indexStdGlobal] = round(np.std(array_gt_global),3)
+    #gt_global_df.iat[nn,indexStdGlobal] = 1
+
+
+
+print(gt_global_df)
+gt_global_df.to_csv('all_ground_truth.csv')
