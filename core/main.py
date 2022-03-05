@@ -112,7 +112,7 @@ for fn in img_names:
     i += 1
 
 # _______________________________________________________________________________________ #
-#            EVALUETED METRICS                                                            #
+#            SAVE THE RESULTS TO A CSV                                                            #
 # ----------------------------------------------------------------------------------------#
 print("                                                  ")
 print("                                                  ")
@@ -121,51 +121,9 @@ print(" n° imagens", i)
 mean_time = sum(time_process_imgs) / len(time_process_imgs)
 print(" Processing time: %.3f seconds" % mean_time)
 
-os.chdir("dataAnalyses")
-gt = pd.read_csv('all_ground_truth.csv')
-angle_gt = gt['Mean']
-warn_col = gt['ShouldBeUsed?']
-
-
 local_results = list(zip(list_images,list_angles))
 data_ordered = natsorted(local_results)
-data = list(zip(data_ordered, angle_gt,warn_col))
-
-common.save_results_to_csv(data)
-
-fr = pd.read_csv('final_results.csv', sep=',', header=None)
-colm_names = ['Figure','Angle_algorithm','Angle_Specialist','SBU']
-fr.columns = colm_names
-
-fr['ABS ERROR'] = round(abs(fr['Angle_algorithm'] - fr['Angle_Specialist']),2)
-
-fr.drop(fr.index[(fr["SBU"] == "no")],axis=0,inplace=True)
-fr.drop("SBU",axis=1,inplace=True)
-#print(fr)
-index_absError = fr.columns.get_loc('ABS ERROR')
-
-array_sae = []
-for sae in range(0,fr.shape[0]):
-    array_sae.append(fr.iat[sae,index_absError])
-
-
-avg_abs_err = round(np.mean(array_sae),3)
-std_avg_abs_err = round(np.std(array_sae),3)
-fr.loc[(i+1)] = ['Average Absolute Error','-----','-----',avg_abs_err]
-fr.loc[(i+2)] = ['Std dev','-----','-----', std_avg_abs_err]
-fr.to_csv('final_results.csv')
-
-#list_calc_error = list(zip(fr['Figure'],fr['Angle_algorithm'],fr['Angle_Specialist']))
-
-print(" ")
-print("======== Results ==========================")
-print(fr)
-
-green_diamond = dict(markerfacecolor='g', marker='D')
-fig1, ax1 = plt.subplots()
-ax1.set_title('Absolute angle error')
-ax1.boxplot(fr['ABS ERROR'], flierprops=green_diamond)
-plt.show()
+np.savetxt('final_results.csv',data_ordered,fmt='%s',delimiter=',')
 
 # ----------------------------------------------------------------------------------------#
 # ----------------------------------------------------------------------------------------#
@@ -173,7 +131,7 @@ plt.show()
 
 #     OOOOOO    O    O     OO
 #     OO        O    O     O  OO
-#     OO        O O  O     O    OO
+#     OO00      O O  O     O    OO
 #     OOOO      O  O O     O    OO
 #     O0        O   OO     O  OO
 #     OOOOOO    O    O     OOO

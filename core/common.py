@@ -106,13 +106,17 @@ def error_absolute(data_list):
 def save_results_to_csv(data_list):
     arrayFig = []
     arrayAngleAlg = []
-    arrayAngleSpe = []
-    arraySBU = []
+    #arrayAngleSpe = []
+    #arraySBU = []
     for i in range(len(data_list)):
-        arrayFig.append(data_list[i][0][0])
-        arrayAngleAlg.append(data_list[i][0][1])
-        arrayAngleSpe.append(data_list[i][1])
-        arraySBU.append(data_list[i][2])
+        arrayFig.append(data_list[i][0])
+        arrayFig.append(data_list[i][0])
+        #arrayAngleAlg.append(data_list[i][0][1])
+        #arrayAngleAlg.append(data_list[i][0][1])
+        #arrayAngleSpe.append(data_list[i][1])
+        #arraySBU.append(data_list[i][2])
 
-    newList = list(zip(arrayFig,arrayAngleAlg,arrayAngleSpe,arraySBU))
+
+    #newList = list(zip(arrayFig,arrayAngleAlg,arrayAngleSpe,arraySBU))
+    newList = list(zip(arrayFig,arrayAngleAlg))
     np.savetxt('final_results.csv',newList,fmt='%s',delimiter=',')
