@@ -125,6 +125,10 @@ local_results = list(zip(list_images,list_angles))
 data_ordered = natsorted(local_results)
 np.savetxt('final_results.csv',data_ordered,fmt='%s',delimiter=',')
 
+os.chdir("../result_analyses")
+os.system('python main.py')
+
+
 # ----------------------------------------------------------------------------------------#
 # ----------------------------------------------------------------------------------------#
 
