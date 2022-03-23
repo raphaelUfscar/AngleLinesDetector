@@ -3,8 +3,8 @@ import sys
 import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
-
-
+import math
+import scipy.stats as stats
 
 image_original_lenght = 2716
 image_original_height = 1524
@@ -140,5 +140,32 @@ for mae in range(1,10,1):
                     arrowprops=dict(arrowstyle="->",connectionstyle="arc3"))
 plt.legend()
 plt.savefig('mae_effect.png')
+
+# ********************* COMBINATION GAUSSIAN **************************************************
+plt.figure(5)
+plt.title('Specialists Angles Fusion')
+
+mu_spec_0 = 36.55
+mu_spec_1 = 39.1
+mu_spec_2 = 38.15
+mu_final = 38.531
+std_spec_0 = 1.92
+std_spec_1 = 0.96
+std_spec_2 = 2.19
+std_final = 0.799
+
+xfinal = np.linspace(mu_final - 3*std_final, mu_final + 3*std_final, 100)
+x1 = np.linspace(mu_spec_0 - 3*std_spec_0, mu_spec_0 + 3*std_spec_0, 100)
+x2 = np.linspace(mu_spec_1 - 3*std_spec_1, mu_spec_1 + 3*std_spec_1, 100)
+x3 = np.linspace(mu_spec_2 - 3*std_spec_2, mu_spec_2 + 3*std_spec_2, 100)
+
+plt.plot(x1, stats.norm.pdf(x1, mu_spec_0, std_spec_0),label = "spec_0")
+plt.plot(x2, stats.norm.pdf(x2, mu_spec_1, std_spec_1),label = "spec_1")
+plt.plot(x3, stats.norm.pdf(x3, mu_spec_2, std_spec_2),label = "spec_2")
+plt.plot(xfinal, stats.norm.pdf(xfinal, mu_final, std_final),label = "Final",linewidth = "3")
+
+plt.grid()
+plt.legend()
+plt.savefig('gaussian.png')
 
 plt.show()
