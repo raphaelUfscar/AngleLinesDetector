@@ -35,7 +35,7 @@ df_fr['SBU'] = warn_col
 df_fr['ABS ERROR'] = round(abs(df_fr['Angle_algorithm'] - df_fr['Angle_Specialist']),2)
 #print(df_fr)
 
-df_fr.drop(df_fr.index[(df_fr["SBU"] == "no")],axis=0,inplace=True)
+df_fr.drop(df_fr.index[(df_fr["SBU"] == "no")],axis=0,inplace=True) # This delets images with SBU (no)
 df_fr.drop("SBU",axis=1,inplace=True)
 #print(df_fr)
 index_absError = df_fr.columns.get_loc('ABS ERROR')

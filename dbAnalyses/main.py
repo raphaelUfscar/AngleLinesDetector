@@ -233,10 +233,10 @@ for nn in range(0,row1):
         sumSBU += 1
     if (gt_global_df.iat[nn,indexWarn_2] == 'yes'):
         sumSBU += 1
-    if sumSBU == 1:
-        if (gt_global_df.iat[nn,indexStdGlobal] > 1):
+    if sumSBU == 1:     # If only one specialist std dev > 2.5°
+        if (gt_global_df.iat[nn,indexStdGlobal] > 1): # if global std dev > 1° (will be discarded)
             gt_global_df.iat[nn,indexSBU] = 'no'
-    if sumSBU >= 2:
+    if sumSBU >= 2:     # If two specialist std dev > 2.5° (will be discarded)
         gt_global_df.iat[nn,indexSBU] = 'no'
 
 

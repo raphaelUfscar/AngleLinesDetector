@@ -143,7 +143,7 @@ plt.savefig('mae_effect.png')
 
 # ********************* COMBINATION GAUSSIAN **************************************************
 plt.figure(5)
-plt.title('Specialists Angles Fusion')
+plt.title('Conf_002 - Specialists Angles Fusion')
 
 mu_spec_0 = 36.55
 mu_spec_1 = 39.1
@@ -164,8 +164,12 @@ plt.plot(x2, stats.norm.pdf(x2, mu_spec_1, std_spec_1),label = "spec_1")
 plt.plot(x3, stats.norm.pdf(x3, mu_spec_2, std_spec_2),label = "spec_2")
 plt.plot(xfinal, stats.norm.pdf(xfinal, mu_final, std_final),label = "Final",linewidth = "3")
 
+plt.xlabel('Orientation line angle [°]')
+plt.ylabel('Probability')
 plt.grid()
 plt.legend()
 plt.savefig('gaussian.png')
+
+# ********************* PLOTS **************************************************
 
 plt.show()

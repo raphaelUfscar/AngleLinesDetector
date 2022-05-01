@@ -44,11 +44,20 @@ os.chdir("../dbAnalyses")
 load_labelings = glob(os.path.join('full_analyse_*.csv'))  # Ants Path
 
 n_files = len(load_labelings)
-list_gt = []
+list_values = []
 ii = 0
+
+# Calling DataFrame constructor
+frame_global = pd.DataFrame()
+## creation new column
+#frame_global['0'] = None
+#frame_global['1'] = None
+#frame_global['2'] = None
+#print(frame_global)
 
 # Reads raw csv, address the index
 for fn in load_labelings:
+
     base = os.path.basename(fn)
     file_name = (os.path.splitext(base)[0])
 
@@ -65,21 +74,31 @@ for fn in load_labelings:
             error_spec.append(diff)
 
 
-    print("")
-    print("")
-    print("====================================================")
-    print("%s" % file_name)
-    print("====================================================")
     mylist = [str(x) for x in error_spec]   # To eliminates nan values
     diff_list = [x for x in mylist if x != 'nan'] # Eliminates nan values
 
     arr = np.array(diff_list) # converting python string list to numpy string array
     num_arr = arr.astype(float) # converting numpy string array to numpy float array
     #print(np.sort(num_arr))
-    #print(num_arr)
-    print("Lenght BEFORE outliers removes:",len(num_arr))
+    len_before = len(num_arr)
     num_arr = remove_outliers(num_arr) #  MAD outlier remove
-    print("Lenght AFTER outliers removes:",len(num_arr))
+
+
+    #------------------------------------------
+
+    frame_local = pd.DataFrame()
+    frame_local["Specialist_%i" %ii] = num_arr
+    frame_global = pd.concat([frame_global,frame_local], axis=1)
+    ii += 1
+    #------------------------------------------
+
+    print("")
+    print("")
+    print("====================================================")
+    print("%s" % file_name)
+    print("====================================================")
+    print("Outliers removed:",len(num_arr) - len_before)
+    #print(num_arr)
 
     # =================     Normality tests      =================================================
 
@@ -138,7 +157,7 @@ for fn in load_labelings:
     #         Kolmogorov-Smirnov        #
     print("........ Kolmogorov-Smirnov test .........")
     statistic, pvalue = stats.kstest(num_arr,'norm')
-    print('stat=%.3f, p=%.3f' % ( statistic, pvalue))
+    print('stat=%.3f, p=%.3f' % (statistic, pvalue))
     if pvalue > 0.05:
         print('Probably Gaussian')
     else:
@@ -158,4 +177,6 @@ for fn in load_labelings:
     #plt.show()
 
 
-
+print(frame_global)
+os.chdir("../normality_tests")
+frame_global.to_csv('data_distribuition.csv')

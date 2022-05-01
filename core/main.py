@@ -24,7 +24,7 @@ save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 #img_names = glob(os.path.join(load_path, 'cana_4.png'))  # Sugarcane Path
 #img_names = glob(os.path.join(load_path, 'debug_*.png'))  # Debug application
 #img_names = glob(os.path.join(load_path, 'article_*.png'))  # article for discipline
-#img_names = glob(os.path.join(load_path, 'conf_08*.png'))  # article for discipline
+#img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 
 
@@ -68,7 +68,7 @@ for fn in img_names:
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  #
     # ~~~~~~~~~~~~ 2° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  #
     if stage == 2:
-        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #pca
         if algorithm == "PROJECTION":
 
             # ----> input scan resolution [degrees]
