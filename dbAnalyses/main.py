@@ -19,11 +19,13 @@ i = 0
 for fn in load_labelings:
     base = os.path.basename(fn)
     file_name = (os.path.splitext(base)[0])
+    print("========================================")
+    print(file_name)
 
     #==================================================================
     # Reads raw csv, inserts the header, address the index
 
-    df = pd.read_csv(fn, sep=',', header=None, names = list(range(0,54)))
+    df = pd.read_csv(fn, sep=',', header=None, names = list(range(0,106)))
     row, col = df.shape
 
     nameCol = ['setName','object','user','date','figure','nLines']
@@ -70,6 +72,7 @@ for fn in load_labelings:
             y2 = df.iat[n, 4 * line + 5]
 
             alfa1 = (y2 - y1)/(x2 - x1)
+            #print("y2", x2)
             line_len = np.sqrt(np.square(x2 - x1)+ np.square(y2 - y1))
             #print(line_len)
 
@@ -132,17 +135,23 @@ print("")
 array_figures = []
 for af in range(0,len(list_gt[0])):
     array_figures.append(list_gt[0][af][0])
-#print(array_figures)
+print(array_figures)
 
 array_data_0 = []
 array_data_1 = []
 array_data_2 = []
+array_data_3 = []
+array_data_4 = []
 array_std_0 = []
 array_std_1 = []
 array_std_2 = []
+array_std_3 = []
+array_std_4 = []
 array_warn_0 = []
 array_warn_1 = []
 array_warn_2 = []
+array_warn_3 = []
+array_warn_4 = []
 for a in range(0,len(list_gt)):
     for ag in range(0,len(list_gt[0])):
         if a == 0:
@@ -157,13 +166,21 @@ for a in range(0,len(list_gt)):
             array_data_2.append(list_gt[a][ag][1])
             array_std_2.append(list_gt[a][ag][2])
             array_warn_2.append(list_gt[a][ag][3])
+        elif a == 3:
+            array_data_3.append(list_gt[a][ag][1])
+            array_std_3.append(list_gt[a][ag][2])
+            array_warn_3.append(list_gt[a][ag][3])
+        elif a == 4:
+            array_data_4.append(list_gt[a][ag][1])
+            array_std_4.append(list_gt[a][ag][2])
+            array_warn_4.append(list_gt[a][ag][3])
 
 
 #print(array_warn_0)
 #print(array_warn_1)
 #print(array_warn_2)
 
-trylist = list(zip(array_figures,array_data_0,array_data_1,array_data_2,array_std_0,array_std_1,array_std_2, array_warn_0,array_warn_1,array_warn_2))
+trylist = list(zip(array_figures,array_data_0,array_data_1,array_data_2,array_data_3,array_data_4,array_std_0,array_std_1,array_std_2,array_std_3,array_std_4, array_warn_0,array_warn_1,array_warn_2,array_warn_3,array_warn_4))
 #print(trylist)
 np.savetxt('all_ground_truth.csv',trylist,fmt='%s',delimiter=',')
 
@@ -191,14 +208,20 @@ gt_global_df['ShouldBeUsed?'] = None
 indexAvg_0 = gt_global_df.columns.get_loc('specialist_0')
 indexAvg_1 = gt_global_df.columns.get_loc('specialist_1')
 indexAvg_2 = gt_global_df.columns.get_loc('specialist_2')
+indexAvg_3 = gt_global_df.columns.get_loc('specialist_3')
+indexAvg_4 = gt_global_df.columns.get_loc('specialist_4')
 
 indexStd_0 = gt_global_df.columns.get_loc('std_0')
 indexStd_1 = gt_global_df.columns.get_loc('std_1')
 indexStd_2 = gt_global_df.columns.get_loc('std_2')
+indexStd_3 = gt_global_df.columns.get_loc('std_3')
+indexStd_4 = gt_global_df.columns.get_loc('std_4')
 
 indexWarn_0 = gt_global_df.columns.get_loc('warn_0')
 indexWarn_1 = gt_global_df.columns.get_loc('warn_1')
 indexWarn_2 = gt_global_df.columns.get_loc('warn_2')
+indexWarn_3 = gt_global_df.columns.get_loc('warn_3')
+indexWarn_4 = gt_global_df.columns.get_loc('warn_4')
 
 indexStdGlobal  = gt_global_df.columns.get_loc('Std Deviation')
 indexMeanGlobal = gt_global_df.columns.get_loc('Mean')
@@ -211,10 +234,14 @@ for nn in range(0,row1):
     u_0 = gt_global_df.iat[nn,indexAvg_0] # Get the average value from spec_0
     u_1 = gt_global_df.iat[nn,indexAvg_1] # Get the average value from spec_1
     u_2 = gt_global_df.iat[nn,indexAvg_2] # Get the average value from spec_2
+    u_3 = gt_global_df.iat[nn,indexAvg_3] # Get the average value from spec_3
+    u_4 = gt_global_df.iat[nn,indexAvg_4] # Get the average value from spec_4
 
     var_0 = np.square(gt_global_df.iat[nn,indexStd_0]) # Get the variance value from spec_0
     var_1 = np.square(gt_global_df.iat[nn,indexStd_1]) # Get the variance value from spec_1
     var_2 = np.square(gt_global_df.iat[nn,indexStd_2]) # Get the variance value from spec_2
+    var_3 = np.square(gt_global_df.iat[nn,indexStd_3]) # Get the variance value from spec_2
+    var_4 = np.square(gt_global_df.iat[nn,indexStd_4]) # Get the variance value from spec_2
 
     u_01 = ((var_1/(var_0 + var_1)) * u_0) + ((var_0/(var_0 + var_1)) * u_1)
     var_01 = 1/((1/var_0)+(1/var_1))
@@ -222,9 +249,15 @@ for nn in range(0,row1):
     u_01_2 = ((var_2/(var_01 + var_2)) * u_01) + ((var_01/(var_01 + var_2)) * u_2)
     var_01_2 = 1/((1/var_01)+(1/var_2))
 
+    u_012_3 = ((var_3/(var_01_2 + var_3)) * u_01_2) + ((var_01_2/(var_01_2 + var_3)) * u_3)
+    var_012_3 = 1/((1/var_01_2)+(1/var_3))
 
-    gt_global_df.iat[nn,indexMeanGlobal] = round(u_01_2,3)
-    gt_global_df.iat[nn,indexStdGlobal]  = round(np.sqrt(var_01_2),3)
+    u_0123_4 = ((var_4/(var_012_3 + var_4)) * u_012_3) + ((var_012_3/(var_012_3 + var_4)) * u_4)
+    var_0123_4 = 1/((1/var_012_3)+(1/var_4))
+
+
+    gt_global_df.iat[nn,indexMeanGlobal] = round(u_0123_4,3)
+    gt_global_df.iat[nn,indexStdGlobal]  = round(np.sqrt(var_0123_4),3)
 
     sumSBU = 0
     if (gt_global_df.iat[nn,indexWarn_0] == 'yes'):
@@ -233,6 +266,12 @@ for nn in range(0,row1):
         sumSBU += 1
     if (gt_global_df.iat[nn,indexWarn_2] == 'yes'):
         sumSBU += 1
+    if (gt_global_df.iat[nn,indexWarn_3] == 'yes'):
+        sumSBU += 1
+    if (gt_global_df.iat[nn,indexWarn_4] == 'yes'):
+        sumSBU += 1
+
+
     if sumSBU == 1:     # If only one specialist std dev > 2.5°
         if (gt_global_df.iat[nn,indexStdGlobal] > 1): # if global std dev > 1° (will be discarded)
             gt_global_df.iat[nn,indexSBU] = 'no'

@@ -65,6 +65,7 @@ for fn in load_labelings:
     row, col = df.shape
     index_Avg = df.columns.get_loc('Average')
     index_Ang_0 = df.columns.get_loc('Ang_0')
+    print("index_Ang_0", index_Ang_0)
 
     error_spec = []
 
@@ -81,7 +82,7 @@ for fn in load_labelings:
     num_arr = arr.astype(float) # converting numpy string array to numpy float array
     #print(np.sort(num_arr))
     len_before = len(num_arr)
-    num_arr = remove_outliers(num_arr) #  MAD outlier remove
+    #num_arr = remove_outliers(num_arr) #  MAD outlier remove
 
 
     #------------------------------------------
@@ -98,7 +99,7 @@ for fn in load_labelings:
     print("%s" % file_name)
     print("====================================================")
     print("Outliers removed:",len(num_arr) - len_before)
-    #print(num_arr)
+    print(num_arr)
 
     # =================     Normality tests      =================================================
 
