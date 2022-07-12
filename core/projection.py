@@ -6,6 +6,7 @@ import numpy as np
 from demeter import sptools
 import matplotlib.pyplot as plt
 from scipy.signal import savgol_filter
+import common
 
 
 # *****************************************************************************************
@@ -74,7 +75,7 @@ def main_projection(img, img_bw, angle_resolution, filter, coordinates, debug="f
         detected_angle = angles[index_max_gol]
         print("detected_angle by savitzsky: ", detected_angle)
 
-    img = draw_orientation(img, detected_angle)
+    img = common.draw_orientation(img, detected_angle)
     if debug == "true":
         sptools.img_show(img, "Orientation Detected")
     return [img, detected_angle]
@@ -147,23 +148,5 @@ def rotate_image(img_bw, angle_o):
     return imgRotation
 
 
-# *****************************************************************************************
-# *****************************************************************************************
 
-
-def draw_orientation(img, angle):
-    angle_radian = angle * (np.pi/180)
-    (height, width, layers) = img.shape
-    center = (int(width/2), int(height/2))
-    cv2.circle(img, center, 10, (255, 0, 0), 10)  # Draw a circle at the center of image
-    hyp = (height/2) / np.cos(angle_radian)
-    p = hyp * np.sin(angle_radian)
-    if p > 10000000000:
-        p = 0
-    cv2.line(img, (int(width/2), int(height/2)), (int((width/2)+p), int(0)), (255, 0, 0), 10, cv2.LINE_AA)
-    cv2.line(img, (int(width/2), int(height/2)), (int((width/2)-p), int(height)), (255, 0, 0), 10, cv2.LINE_AA)
-
-    cv2.putText(img, str(angle), center, cv2.FONT_HERSHEY_SIMPLEX, 3, (0, 255, 255), 10)
-
-    return img
 

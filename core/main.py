@@ -12,11 +12,13 @@ import common
 import pca
 import hough
 import tmd
+import radon
 from natsort import natsorted
 
 
-# **************** START APPLICATION *******************************************************
 # ******************************************************************************************
+# ****************    LOAD DATASET   *******************************************************
+
 load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Input_Images/'
 save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Output_Images/'
 
@@ -28,7 +30,8 @@ save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 
 
-
+# ******************************************************************************************
+# *************   START ANGLE DETECTION  ***************************************************
 
 i = 0
 list_images = []
@@ -41,23 +44,35 @@ for fn in img_names:
     print("************ NEW IMAGE", file_name, "****************************")
     start_time = time.time()
     img = cv2.imread(fn)  # load images
-    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
     [height, width, layer] = img.shape
-    print("height:", height, " width:", width)
+    #print("height:", height, " width:", width)
 
-    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
-    # ~~~~~~~~~~~~ EXPERIMENTAL SETUP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
+    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
+    # ~~~~~~~~~~~~ ALGORITMO SETUP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
 
-    algorithm = "PROJECTION"
-    # algorithm = "MIDDLE"
-    #algorithm = "HOUGH"
-    #algorithm = "PCA"
-
-    stage = 1
+    if(0):
+        algorithm = "PROJECTION"
+        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
+        stage = 1
+    elif(0):
+        algorithm = "MIDDLE"
+        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
+        stage = 1
+    elif(0):
+        algorithm = "HOUGH"
+        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
+        stage = 1
+    elif(0):
+        algorithm = "PCA"
+        img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
+        stage = 1
+    elif(1):
+        algorithm = "RADON"
+        stage = 2
 
     img = cv2.resize(img, (int(width/4), int(height/4)))
     [height, width, layer] = img.shape
-    print("height:", height, " width:", width)
+    #print("height:", height, " width:", width)
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
     # ~~~~~~~~~~~~ 1° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
@@ -70,7 +85,6 @@ for fn in img_names:
     if stage == 2:
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #pca
         if algorithm == "PROJECTION":
-
             # ----> input scan resolution [degrees]
             angle_resolution = 1
 
@@ -101,6 +115,13 @@ for fn in img_names:
             final_stage = hough.find_lines(first_stage, vows)
             stage = "final"
 
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
+        elif algorithm == "RADON":
+            rotation = radon.radonProcess(img)
+            print("Angle detected: ",rotation)
+            list_angles.append(rotation)
+            final_stage = common.draw_orientation(img,rotation)
+            stage = "final"
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
     # ~~~~~~~~~~~~ FINAL STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
@@ -111,15 +132,23 @@ for fn in img_names:
         #sptools.img_show(final_stage, file_name)
     i += 1
 
-# _______________________________________________________________________________________ #
-#            SAVE THE RESULTS TO A CSV                                                    #
-# ----------------------------------------------------------------------------------------#
+
 print("                                                  ")
 print("                                                  ")
 print("======== End of Processing =======================")
 print(" n° imagens", i)
 mean_time = sum(time_process_imgs) / len(time_process_imgs)
 print(" Processing time: %.3f seconds" % mean_time)
+
+
+# *************   END OF MAIN APPLICATION  *************************************************
+# ******************************************************************************************
+
+
+# _______________________________________________________________________________________ #
+#            SAVE THE RESULTS IN A CSV FILE  AND CALL RESULTS ANALYSES                    #
+# ----------------------------------------------------------------------------------------#
+
 
 local_results = list(zip(list_images,list_angles))
 data_ordered = natsorted(local_results)

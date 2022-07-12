@@ -120,3 +120,24 @@ def save_results_to_csv(data_list):
     #newList = list(zip(arrayFig,arrayAngleAlg,arrayAngleSpe,arraySBU))
     newList = list(zip(arrayFig,arrayAngleAlg))
     np.savetxt('final_results.csv',newList,fmt='%s',delimiter=',')
+
+
+# *****************************************************************************************
+# *****************************************************************************************
+
+
+def draw_orientation(img, angle):
+    angle_radian = angle * (np.pi/180)
+    (height, width, layers) = img.shape
+    center = (int(width/2), int(height/2))
+    cv2.circle(img, center, 10, (255, 0, 0), 10)  # Draw a circle at the center of image
+    hyp = (height/2) / np.cos(angle_radian)
+    p = hyp * np.sin(angle_radian)
+    if p > 10000000000:
+        p = 0
+    cv2.line(img, (int(width/2), int(height/2)), (int((width/2)+p), int(0)), (255, 0, 0), 10, cv2.LINE_AA)
+    cv2.line(img, (int(width/2), int(height/2)), (int((width/2)-p), int(height)), (255, 0, 0), 10, cv2.LINE_AA)
+
+    cv2.putText(img, str(angle), center, cv2.FONT_HERSHEY_SIMPLEX, 3, (0, 255, 255), 10)
+
+    return img
