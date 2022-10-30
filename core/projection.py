@@ -20,8 +20,8 @@ def main_projection(img, img_bw, angle_resolution, filter, coordinates, debug="f
     angles = []
 
     #  -  -  -  -  -  -  -  -  -  -  -  -  -
-    for angle in range(0, 180, angle_resolution):
-        angle = angle/1
+    for angle in range(0, angle_resolution*180, 1):
+        angle = angle/angle_resolution
         img_rot = rotate_image(img_bw, angle)  # To do: why rotate returns gray scale?
         vet_thr = vertical_proj(img_rot, filter, debug)
 
@@ -76,10 +76,7 @@ def main_projection(img, img_bw, angle_resolution, filter, coordinates, debug="f
         detected_angle = angles[index_max_gol]
         print("detected_angle by savitzsky: ", detected_angle)
 
-    img = common.draw_orientation(img, detected_angle)
-    if debug == "true":
-        sptools.img_show(img, "Orientation Detected")
-    return [img, detected_angle]
+    return detected_angle
 
 
 # *****************************************************************************************

@@ -20,7 +20,8 @@ load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Output_Images/'
 sinogram_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Sinogram/'
 
-img_names = glob(os.path.join(load_path, 'conf_086*.png'))  # article for discipline
+#img_names = glob(os.path.join(load_path, 'conf_086*.png'))  # article for discipline
+img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 #img_names = glob(os.path.join(load_path, 'test.png'))  # article for discipline
 
 
@@ -44,12 +45,11 @@ for fn in img_names:
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
     # ~~~~~~~~~~~~ ALGORITMO SETUP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
 
-    scan_resolution = 1     # input scan resolution [points/degrees]
+    scan_resolution = 1     # input scan resolution [samples/degrees]
 
     if(0):
         algorithm = "PROJECTION"
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
-
         stage = 1
     elif(0):
         algorithm = "MIDDLE"
@@ -97,8 +97,8 @@ for fn in img_names:
             #coordinates = "0to180Right"
             coordinates = "-90to90Front"
 
-            final_stage, angle = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="false")
-            list_angles.append(angle)
+            rotation = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="true")
+            list_angles.append(rotation)
             stage = "final"
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         elif algorithm == "MIDDLE":
@@ -120,8 +120,7 @@ for fn in img_names:
         elif algorithm == "RADON":
             rotation = radon.radonProcess(first_stage,scan_resolution ,sinogram_path,i)
             print("Angle detected: ",rotation)
-            list_angles.append(rotation)
-            final_stage = common.draw_orientation(img,rotation)
+            list_angles.append(rotation)            
             stage = "final"
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
@@ -129,8 +128,11 @@ for fn in img_names:
     if stage == "final":
         time_img = time.time() - start_time
         time_process_imgs.append(time_img)
+
+        final_stage = common.draw_orientation(img,rotation)
+
         cv2.imwrite(save_path + file_name + '_%02i.png' % i, cv2.cvtColor(final_stage, cv2.COLOR_RGB2BGR))
-        sptools.img_show(final_stage, file_name)
+        #sptools.img_show(final_stage, file_name)
     i += 1
 
 
@@ -149,7 +151,7 @@ print(" Processing time: %.3f seconds" % mean_time)
 # ----------------------------------------------------------------------------------------#
 #            SAVE THE RESULTS IN A CSV FILE  AND CALL RESULTS ANALYSES                    #
 
-if (0):
+if (1):
     local_results = list(zip(list_images,list_angles))
     data_ordered = natsorted(local_results)
     np.savetxt('final_results.csv',data_ordered,fmt='%s',delimiter=',')

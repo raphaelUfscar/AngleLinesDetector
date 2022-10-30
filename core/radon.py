@@ -27,9 +27,10 @@ def RadonPreProcessing(img):
 
 def radonProcess(I, scan_resolution, path, counter_img):
     theta = np.linspace(0., 180., scan_resolution * 180, endpoint=False)
+
     # Do the radon transform
     sinogram = radon(I, theta=theta)
-    sptools.img_show(sinogram.transpose())
+    #sptools.img_show(sinogram.transpose())
 
     rotation = sinogramLinesAbsoluteMean(sinogram, scan_resolution)
 
@@ -41,39 +42,43 @@ def radonProcess(I, scan_resolution, path, counter_img):
 
     return rotation
 
-# -----------------------------------------------------------------------
-# -----------------------------------------------------------------------
-
-def radonRotate(img, rotation):
-    width = img.shape[0]
-    height = img.shape[1]
-
-    # Rotate and save with the original resolution
-    M = cv2.getRotationMatrix2D((width/2, height/2), 90 - rotation, 1)
-    final_image = cv2.warpAffine(img, M, (width, height))
-
-    return final_image
-
 
 # -----------------------------------------------------------------------
 # -----------------------------------------------------------------------
 
 def sinogramLinesAbsoluteMean(sinogram, scan_resolution):
     #this should be only a absolute average. @todo mean of abs(lines)
-    r = np.array([np.mean(np.sqrt(np.abs(line) ** 2)) for line in sinogram.transpose()]) # MRS
-    print("r len", r.shape)
+    r = np.array([np.mean(np.abs(line)) for line in sinogram.transpose()]) # MRS
+    #r = np.array([np.mean(np.sqrt(np.abs(line) ** 2)) for line in sinogram.transpose()]) # MRS
 
     #r = np.array([np.sqrt(np.mean(np.abs(line) ** 2)) for line in sinogram.transpose()]) # RMS
 
-    angle_array = scale2NEDdomain(scan_resolution)
 
-    plt.xlabel('Angle [°]')
-    plt.ylabel(' Pixels absolute average')
-    plt.plot(angle_array, r, label='Mean')
-    plt.show()
+    #plt.xlabel('Angle [°]')
+    #plt.ylabel(' Pixels absolute average')
+    #plt.plot(r, label='Mean')
+    #plt.show()
 
     rotation = np.argmax(r)
     return rotation
+
+# -----------------------------------------------------------------------
+# -----------------------------------------------------------------------
+def scale2NEDdomain(scan_resolution):
+    array_size = (180 * scan_resolution)
+    NEDdomain_array = np.linspace(0, 180, num=array_size, endpoint=False)
+
+    a_array = []
+    b_array = []
+
+    for i in range(len(NEDdomain_array)):
+        if NEDdomain_array[i] > 0 and NEDdomain_array[i] <= 90:
+            a_array.append(-NEDdomain_array[i])
+        elif NEDdomain_array[i] > 90:
+            b_array.append(180-NEDdomain_array[i])
+    c = b_array + [0] + a_array
+
+    return c
 
 # -----------------------------------------------------------------------
 # -----------------------------------------------------------------------
@@ -94,10 +99,13 @@ def sinogramDrawLine(sinogram, path, counter_img, rotation):
 
 # -----------------------------------------------------------------------
 # -----------------------------------------------------------------------
-def scale2NEDdomain(scan_resolution):
-    array_size = (180 * scan_resolution)
-    NEDdomain_array = np.linspace(-90, 90, num=array_size, endpoint=False)
 
-    return NEDdomain_array
+def radonRotate(img, rotation):
+    width = img.shape[0]
+    height = img.shape[1]
 
+    # Rotate and save with the original resolution
+    M = cv2.getRotationMatrix2D((width/2, height/2), 90 - rotation, 1)
+    final_image = cv2.warpAffine(img, M, (width, height))
 
+    return final_image
