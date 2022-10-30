@@ -18,7 +18,7 @@ def split(img_input, save_path, vertical_slices, horizontal_slices, name, image_
     img = img_input.copy()
     height, width = img.shape
     img2 = img
-    img_blk = np.zeros((height, width, 1), np.uint8)  # create an empty image
+    img_blk = np.zeros((height, width), np.uint8)  # create an empty image
     img_blk.fill(255)  # fills white pixels the image created
     img_dots = img_blk
 
@@ -37,9 +37,10 @@ def split(img_input, save_path, vertical_slices, horizontal_slices, name, image_
 
             for ii in range(0, array_draws.size):
                 #img_colorida = cv2.circle(img_colorida, (int(array_draws[ii]), int(y+(h/2))), 3, 0, 2)
-                img_dots = cv2.circle(img_blk, (int(array_draws[ii]), int(y+(h/2))), 3, 0, -1, cv2.LINE_AA)
+                img_dots = cv2.circle(img_blk, (int(array_draws[ii]), int(y+(h/2))), 1, 0, -1, cv2.LINE_AA)
 
             img = img2
+    print("img dots", img_dots.shape)
     return img_dots
 
 # *****************************************************************************************
@@ -53,7 +54,7 @@ def vertical_projection(img):
     img_copy[img_copy == 0] = 0     # Convert black spots to ones
     img_copy[img_copy == 255] = 1   # Convert white spots to zeros
 
-    # --------- Calculates the vertical projectior and apply the threshold
+    # --------- Calculates the vertical projection and apply the threshold
 
     vertical_proj = np.sum(img_copy, axis=0)  # detect the intesit of the white
     zeros_thr = np.zeros(width)
