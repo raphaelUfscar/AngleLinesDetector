@@ -45,9 +45,10 @@ for fn in img_names:
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
     # ~~~~~~~~~~~~ ALGORITMO SETUP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
 
-    scan_resolution = 1     # input scan resolution [samples/degrees]
+    scan_resolution = 1    # input scan resolution [samples/degrees]
+    image_rezise    = 8    # image resolution [original/image_rezise]
 
-    if(0):
+    if(1):
         algorithm = "PROJECTION"
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 1
@@ -63,11 +64,11 @@ for fn in img_names:
         algorithm = "PCA"
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 1
-    elif(1):
+    elif(0):
         algorithm = "RADON"
         stage = 1
 
-    img = cv2.resize(img, (int(width/4), int(height/4)))
+    img = cv2.resize(img, (int(width/image_rezise), int(height/image_rezise)))
     [height, width, layer] = img.shape
     #print("height:", height, " width:", width)
 
@@ -97,7 +98,7 @@ for fn in img_names:
             #coordinates = "0to180Right"
             coordinates = "-90to90Front"
 
-            rotation = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="true")
+            rotation = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="false")
             list_angles.append(rotation)
             stage = "final"
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
@@ -136,11 +137,15 @@ for fn in img_names:
     i += 1
 
 
+mean_time = sum(time_process_imgs) / len(time_process_imgs)
+# ******************************************************************************************
+
 print("                                                  ")
 print("                                                  ")
 print("======== End of Processing =======================")
-print(" n° imagens", i)
-mean_time = sum(time_process_imgs) / len(time_process_imgs)
+print(" N° images:", i)
+print(" Algorithm:", algorithm)
+print(" Scan Angle Resolution:", scan_resolution)
 print(" Processing time: %.3f seconds" % mean_time)
 
 
@@ -157,7 +162,7 @@ if (1):
     np.savetxt('final_results.csv',data_ordered,fmt='%s',delimiter=',')
 
     os.chdir("../result_analyses")
-    os.system('python main.py')
+    os.system('python main.py ' + algorithm)
 
 
 # ----------------------------------------------------------------------------------------#
