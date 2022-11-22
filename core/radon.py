@@ -25,14 +25,23 @@ def RadonPreProcessing(img):
 # -----------------------------------------------------------------------
 # -----------------------------------------------------------------------
 
-def radonProcess(I, scan_resolution, path, counter_img):
+def radonProcess(I, scan_resolution, path, counter_img, debug='false'):
     theta = np.linspace(0., 180., scan_resolution * 180, endpoint=False)
 
     # Do the radon transform
     sinogram = radon(I, theta=theta)
-    #sptools.img_show(sinogram.transpose())
 
-    rotation = sinogramLinesAbsoluteMean(sinogram, scan_resolution)
+    if (debug=='true'):
+        print('Image Shape 2nd step: ', I.shape)
+        plt.figure(1)
+        plt.title("Sinogram")
+        plt.xlabel('Angle [degrees]')
+        plt.ylabel('Radial coordinate')
+        plt.imshow(sinogram, aspect='auto')
+        plt.gray()
+        plt.show()
+
+    rotation = sinogramLinesAbsoluteMean(sinogram, scan_resolution,debug)
 
     rotation = rotation/(scan_resolution)
     if rotation < 90:
@@ -46,18 +55,18 @@ def radonProcess(I, scan_resolution, path, counter_img):
 # -----------------------------------------------------------------------
 # -----------------------------------------------------------------------
 
-def sinogramLinesAbsoluteMean(sinogram, scan_resolution):
+def sinogramLinesAbsoluteMean(sinogram, scan_resolution,debug='false'):
     #this should be only a absolute average. @todo mean of abs(lines)
     r = np.array([np.mean(np.abs(line)) for line in sinogram.transpose()]) # MRS
     #r = np.array([np.mean(np.sqrt(np.abs(line) ** 2)) for line in sinogram.transpose()]) # MRS
 
     #r = np.array([np.sqrt(np.mean(np.abs(line) ** 2)) for line in sinogram.transpose()]) # RMS
 
-
-    #plt.xlabel('Angle [°]')
-    #plt.ylabel(' Pixels absolute average')
-    #plt.plot(r, label='Mean')
-    #plt.show()
+    if (debug=='true'):
+        plt.xlabel('Angle [°]')
+        plt.ylabel(' Pixels absolute average')
+        plt.plot(r, label='Mean')
+        plt.show()
 
     rotation = np.argmax(r)
     return rotation

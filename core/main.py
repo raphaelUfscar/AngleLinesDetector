@@ -20,8 +20,8 @@ load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Output_Images/'
 sinogram_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Sinogram/'
 
-#img_names = glob(os.path.join(load_path, 'conf_086*.png'))  # article for discipline
-img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
+img_names = glob(os.path.join(load_path, 'conf_002*.png'))  # article for discipline
+#img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 #img_names = glob(os.path.join(load_path, 'test.png'))  # article for discipline
 
 
@@ -45,10 +45,10 @@ for fn in img_names:
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
     # ~~~~~~~~~~~~ ALGORITMO SETUP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
 
-    scan_resolution = 1    # input scan resolution [samples/degrees]
-    image_rezise    = 8    # image resolution [original/image_rezise]
+    scan_resolution = 5    # input scan resolution [samples/degrees]
+    image_rezise    = 4    # image resolution [original/image_rezise]
 
-    if(1):
+    if(0):
         algorithm = "PROJECTION"
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 1
@@ -64,7 +64,7 @@ for fn in img_names:
         algorithm = "PCA"
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 1
-    elif(0):
+    elif(1):
         algorithm = "RADON"
         stage = 1
 
@@ -119,7 +119,7 @@ for fn in img_names:
 
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         elif algorithm == "RADON":
-            rotation = radon.radonProcess(first_stage,scan_resolution ,sinogram_path,i)
+            rotation = radon.radonProcess(first_stage,scan_resolution ,sinogram_path,i,'true')
             print("Angle detected: ",rotation)
             list_angles.append(rotation)            
             stage = "final"
