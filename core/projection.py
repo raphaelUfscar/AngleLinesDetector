@@ -61,8 +61,8 @@ def main_projection(img, img_bw, angle_resolution, filter, coordinates, debug="f
             plt.ylabel('Soil Predominance [pixel]')
             plt.plot(angles, how_many_zeros, label='zeros')
         if (filter == "savitzky"):
-            plt.title('Variance of Pixel Accumulation Filtered by Savitzky-Golay')
-            plt.ylabel('Variance')
+            #plt.title('Variation of the sum of intensity of the vertically projected pixels as a function of the image rotation angle')
+            plt.ylabel('Scaled Savitzky-Golay Filter Output')
             plt.plot(angles, how_many_savitzky)
         # plt.legend()
         plt.show()

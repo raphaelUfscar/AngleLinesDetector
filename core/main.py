@@ -20,7 +20,7 @@ load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-dete
 save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Output_Images/'
 sinogram_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Sinogram/'
 
-img_names = glob(os.path.join(load_path, 'conf_002*.png'))  # article for discipline
+img_names = glob(os.path.join(load_path, 'conf_086*.png'))  # article for discipline
 #img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 #img_names = glob(os.path.join(load_path, 'test.png'))  # article for discipline
 
@@ -45,10 +45,10 @@ for fn in img_names:
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
     # ~~~~~~~~~~~~ ALGORITMO SETUP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
 
-    scan_resolution = 5    # input scan resolution [samples/degrees]
+    scan_resolution = 1    # input scan resolution [samples/degrees]
     image_rezise    = 4    # image resolution [original/image_rezise]
 
-    if(0):
+    if(1):
         algorithm = "PROJECTION"
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 1
@@ -64,7 +64,7 @@ for fn in img_names:
         algorithm = "PCA"
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 1
-    elif(1):
+    elif(0):
         algorithm = "RADON"
         stage = 1
 
@@ -95,10 +95,10 @@ for fn in img_names:
             filter = "savitzky"
 
             # ----> input the desired coordinate system
-            #coordinates = "0to180Right"
-            coordinates = "-90to90Front"
+            coordinates = "0to180Right"
+            #coordinates = "-90to90Front"
 
-            rotation = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="false")
+            rotation = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="true")
             list_angles.append(rotation)
             stage = "final"
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
