@@ -10,28 +10,35 @@ import hough
 import tmd
 import radon
 from natsort import natsorted
-from demeter import sptools
+#from demeter import sptools
 
 
-# ******************************************************************************************
-# ****************    LOAD DATASET   *******************************************************
+
+# ****************    SET PATHS      *******************************************************
 
 load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Input_Images/'
 save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Output_Images/'
 sinogram_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Sinogram/'
 
-img_names = glob(os.path.join(load_path, 'conf_086*.png'))  # article for discipline
-#img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
+# ****************    SET IMAGE NAMES      *************************************************
+#img_names = glob(os.path.join(load_path, 'conf_086*.png'))  # article for discipline
+img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
 #img_names = glob(os.path.join(load_path, 'test.png'))  # article for discipline
 
 
-# ******************************************************************************************
-# *************   START ANGLE DETECTION  ***************************************************
-
+# *************   PUBLIC VARIABLES  ***************************************************
 i = 0
 list_images = []
 list_angles = []
 time_process_imgs = []
+
+# *************   HEURISTIC BASIC SETUP  **********************************************
+algorithm = "RADON"    # Pick up one of heuristic available [PROJECTION, MIDDLE, HOUGH, PCA, RADON]
+scan_resolution = 1    # Factor for angle step image rotation in degrees [1/scan_resolution]°
+image_rezise    = 4    # image downsize factor [original/image_rezise]
+
+# *************   INIT IMAGE PROCESSING ***********************************************
+print("================  INIT IMAGE PROCESSING  ================")
 for fn in img_names:
     base = os.path.basename(fn)
     file_name = (os.path.splitext(base)[0])
@@ -42,30 +49,19 @@ for fn in img_names:
     [height, width, layer] = img.shape
     #print("height:", height, " width:", width)
 
-    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
-    # ~~~~~~~~~~~~ ALGORITMO SETUP ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
-
-    scan_resolution = 1    # input scan resolution [samples/degrees]
-    image_rezise    = 4    # image resolution [original/image_rezise]
-
-    if(1):
-        algorithm = "PROJECTION"
+    if(algorithm == "PROJECTION"):
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 1
-    elif(0):
-        algorithm = "MIDDLE"
+    elif(algorithm == "MIDDLE"):
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 1
-    elif(0):
-        algorithm = "HOUGH"
+    elif(algorithm == "HOUGH"):
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 2
-    elif(0):
-        algorithm = "PCA"
+    elif(algorithm == "PCA"):
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
         stage = 1
-    elif(0):
-        algorithm = "RADON"
+    elif(algorithm == "RADON"):
         stage = 1
 
     img = cv2.resize(img, (int(width/image_rezise), int(height/image_rezise)))
@@ -98,7 +94,7 @@ for fn in img_names:
             coordinates = "0to180Right"
             #coordinates = "-90to90Front"
 
-            rotation = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="true")
+            rotation = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="false")
             list_angles.append(rotation)
             stage = "final"
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
@@ -119,7 +115,7 @@ for fn in img_names:
 
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         elif algorithm == "RADON":
-            rotation = radon.radonProcess(first_stage,scan_resolution ,sinogram_path,i,'true')
+            rotation = radon.radonProcess(first_stage,scan_resolution ,sinogram_path,i,'false')
             print("Angle detected: ",rotation)
             list_angles.append(rotation)            
             stage = "final"
@@ -136,10 +132,15 @@ for fn in img_names:
         #sptools.img_show(final_stage, file_name)
     i += 1
 
-
 mean_time = sum(time_process_imgs) / len(time_process_imgs)
-# ******************************************************************************************
 
+# *************   END OF MAIN APPLICATION  ***********************************************************
+# ****************************************************************************************************
+
+
+# ----------------------------------------------#
+#     (1)   PRINT ALL RESULTS ON TERMINAL       #
+# ----------------------------------------------#
 print("                                                  ")
 print("                                                  ")
 print("======== End of Processing =======================")
@@ -147,31 +148,19 @@ print(" N° images:", i)
 print(" Algorithm:", algorithm)
 print(" Scan Angle Resolution:", scan_resolution)
 print(" Processing time: %.3f seconds" % mean_time)
+print("==================================================")
 
-
-# *************   END OF MAIN APPLICATION  *************************************************
-# ******************************************************************************************
-
-
-# ----------------------------------------------------------------------------------------#
-#            SAVE THE RESULTS IN A CSV FILE  AND CALL RESULTS ANALYSES                    #
-
+# ----------------------------------------------#
+#     (2)   SAVE MAIN RESULTS IN A CSV FILE     #
+# ----------------------------------------------#
 if (1):
     local_results = list(zip(list_images,list_angles))
     data_ordered = natsorted(local_results)
     np.savetxt('final_results.csv',data_ordered,fmt='%s',delimiter=',')
 
+# ----------------------------------------------#
+#     (3)   CALL RESULTS ANALYSES               #
+# ----------------------------------------------#
+if (0):
     os.chdir("../result_analyses")
     os.system('python main.py ' + algorithm)
-
-
-# ----------------------------------------------------------------------------------------#
-# ----------------------------------------------------------------------------------------#
-
-
-#     OOOOOO    O    O     OO
-#     OO        O    O     O  OO
-#     OO00      O O  O     O    OO
-#     OOOO      O  O O     O    OO
-#     O0        O   OO     O  OO
-#     OOOOOO    O    O     OOO

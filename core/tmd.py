@@ -6,7 +6,7 @@
 import cv2
 import numpy as np
 from demeter import sptools
-import matplotlib.pyplot as plt
+#import matplotlib.pyplot as plt
 
 
 # *****************************************************************************************

@@ -4,10 +4,10 @@
 import cv2
 import numpy as np
 from demeter import sptools
-import matplotlib.pyplot as plt
+#import matplotlib.pyplot as plt
 from scipy.signal import savgol_filter
 import common
-from demeter import colorindex
+#from demeter import colorindex
 
 
 # *****************************************************************************************

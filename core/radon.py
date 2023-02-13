@@ -5,7 +5,7 @@
 import cv2
 import numpy as np
 from skimage.transform import radon
-import matplotlib.pyplot as plt
+#import matplotlib.pyplot as plt
 import common
 from demeter import colorindex
 from demeter import sptools

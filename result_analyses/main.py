@@ -10,7 +10,7 @@ import numpy as np
 import csv
 import pandas as pd
 from natsort import natsorted
-import matplotlib.pyplot as plt
+#import matplotlib.pyplot as plt
 
 print(sys.argv, len(sys.argv))
 

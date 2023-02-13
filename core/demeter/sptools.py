@@ -6,7 +6,7 @@ Função: Módulo com um conjunto usual de ferramentas para trabalhar com SuperP
 """
 
 import cv2
-import matplotlib.pyplot as plt
+#import matplotlib.pyplot as plt
 #from skimage.segmentation import mark_boundaries
 #from fast_slic import Slic
 #from numba import jit
