@@ -68,8 +68,9 @@ print("======== Results ==========================")
 print(df_fr)
 
 # Generates a box plot of absolute error
-green_diamond = dict(markerfacecolor='g', marker='D')
-fig1, ax1 = plt.subplots()
-ax1.set_title('Absolute angle error')
-ax1.boxplot(df_fr['ABS ERROR'], flierprops=green_diamond)
-plt.show()
+if(0):
+    green_diamond = dict(markerfacecolor='g', marker='D')
+    fig1, ax1 = plt.subplots()
+    ax1.set_title('Absolute angle error')
+    ax1.boxplot(df_fr['ABS ERROR'], flierprops=green_diamond)
+    plt.show()

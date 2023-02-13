@@ -33,7 +33,7 @@ list_angles = []
 time_process_imgs = []
 
 # *************   HEURISTIC BASIC SETUP  **********************************************
-algorithm = "RADON"    # Pick up one of heuristic available [PROJECTION, MIDDLE, HOUGH, PCA, RADON]
+algorithm = "PROJECTION"    # Pick up one of heuristic available [PROJECTION, MIDDLE, HOUGH, PCA, RADON]
 scan_resolution = 1    # Factor for angle step image rotation in degrees [1/scan_resolution]°
 image_rezise    = 4    # image downsize factor [original/image_rezise]
 
@@ -91,8 +91,8 @@ for fn in img_names:
             filter = "savitzky"
 
             # ----> input the desired coordinate system
-            coordinates = "0to180Right"
-            #coordinates = "-90to90Front"
+            #coordinates = "0to180Right"
+            coordinates = "-90to90Front"
 
             rotation = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="false")
             list_angles.append(rotation)
@@ -133,6 +133,7 @@ for fn in img_names:
     i += 1
 
 mean_time = sum(time_process_imgs) / len(time_process_imgs)
+print("======== End of Processing =======================")
 
 # *************   END OF MAIN APPLICATION  ***********************************************************
 # ****************************************************************************************************
@@ -143,7 +144,7 @@ mean_time = sum(time_process_imgs) / len(time_process_imgs)
 # ----------------------------------------------#
 print("                                                  ")
 print("                                                  ")
-print("======== End of Processing =======================")
+print("======== Summary Results =======================")
 print(" N° images:", i)
 print(" Algorithm:", algorithm)
 print(" Scan Angle Resolution:", scan_resolution)
@@ -153,7 +154,7 @@ print("==================================================")
 # ----------------------------------------------#
 #     (2)   SAVE MAIN RESULTS IN A CSV FILE     #
 # ----------------------------------------------#
-if (1):
+if (True):
     local_results = list(zip(list_images,list_angles))
     data_ordered = natsorted(local_results)
     np.savetxt('final_results.csv',data_ordered,fmt='%s',delimiter=',')
@@ -161,6 +162,6 @@ if (1):
 # ----------------------------------------------#
 #     (3)   CALL RESULTS ANALYSES               #
 # ----------------------------------------------#
-if (0):
+if (True):
     os.chdir("../result_analyses")
     os.system('python main.py ' + algorithm)
