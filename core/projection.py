@@ -13,6 +13,7 @@ from demeter import colorindex
 # *****************************************************************************************
 # *****************************************************************************************
 
+print_on_terminal = False
 
 def main_projection(img, img_bw, angle_resolution, filter, coordinates, debug="false"):
     how_many_zeros = []
@@ -70,11 +71,13 @@ def main_projection(img, img_bw, angle_resolution, filter, coordinates, debug="f
     if (filter == "zeros"):
         index_max_zeros = np.argmax(how_many_zeros)
         detected_angle = angles[index_max_zeros]
-        print("detected_angle by zeros: ", detected_angle)
+        if(print_on_terminal):
+            print("detected_angle by zeros: ", detected_angle)
     if (filter == "savitzky"):
         index_max_gol = np.argmax(how_many_savitzky)
         detected_angle = angles[index_max_gol]
-        print("detected_angle by savitzsky: ", detected_angle)
+        if(print_on_terminal):
+            print("detected_angle by savitzsky: ", detected_angle)
 
     return detected_angle
 

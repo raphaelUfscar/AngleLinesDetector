@@ -31,19 +31,21 @@ i = 0
 list_images = []
 list_angles = []
 time_process_imgs = []
+print_on_terminal = False
 
 # *************   HEURISTIC BASIC SETUP  **********************************************
-algorithm = "PROJECTION"    # Pick up one of heuristic available [PROJECTION, MIDDLE, HOUGH, PCA, RADON]
+algorithm = "RADON"    # Pick up one of heuristic available [PROJECTION, MIDDLE, HOUGH, PCA, RADON]
 scan_resolution = 1    # Factor for angle step image rotation in degrees [1/scan_resolution]°
 image_rezise    = 4    # image downsize factor [original/image_rezise]
 
-# *************   INIT IMAGE PROCESSING ***********************************************
-print("================  INIT IMAGE PROCESSING  ================")
+# *************   START PROCESSING ***********************************************
+print("================  START PROCESSING  ================")
 for fn in img_names:
     base = os.path.basename(fn)
     file_name = (os.path.splitext(base)[0])
     list_images.append(file_name)
-    print("************ NEW IMAGE", file_name, "****************************")
+    if(print_on_terminal):
+        print("************ NEW IMAGE", file_name, "****************************")
     start_time = time.time()
     img = cv2.imread(fn)  # load images
     [height, width, layer] = img.shape
@@ -116,7 +118,8 @@ for fn in img_names:
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         elif algorithm == "RADON":
             rotation = radon.radonProcess(first_stage,scan_resolution ,sinogram_path,i,'false')
-            print("Angle detected: ",rotation)
+            if(print_on_terminal):
+                print("Angle detected: ",rotation)
             list_angles.append(rotation)            
             stage = "final"
 
@@ -133,7 +136,7 @@ for fn in img_names:
     i += 1
 
 mean_time = sum(time_process_imgs) / len(time_process_imgs)
-print("======== End of Processing =======================")
+print("================  FINISH PROCESSING  ================")
 
 # *************   END OF MAIN APPLICATION  ***********************************************************
 # ****************************************************************************************************
@@ -142,19 +145,17 @@ print("======== End of Processing =======================")
 # ----------------------------------------------#
 #     (1)   PRINT ALL RESULTS ON TERMINAL       #
 # ----------------------------------------------#
-print("                                                  ")
-print("                                                  ")
-print("======== Summary Results =======================")
+print("-------- Summary Results -----------------")
 print(" N° images:", i)
 print(" Algorithm:", algorithm)
 print(" Scan Angle Resolution:", scan_resolution)
 print(" Processing time: %.3f seconds" % mean_time)
-print("==================================================")
+print("------------------------------------------")
 
 # ----------------------------------------------#
 #     (2)   SAVE MAIN RESULTS IN A CSV FILE     #
 # ----------------------------------------------#
-if (True):
+if (False):
     local_results = list(zip(list_images,list_angles))
     data_ordered = natsorted(local_results)
     np.savetxt('final_results.csv',data_ordered,fmt='%s',delimiter=',')
@@ -162,6 +163,6 @@ if (True):
 # ----------------------------------------------#
 #     (3)   CALL RESULTS ANALYSES               #
 # ----------------------------------------------#
-if (True):
+if (False):
     os.chdir("../result_analyses")
     os.system('python main.py ' + algorithm)
