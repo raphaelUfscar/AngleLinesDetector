@@ -10,19 +10,26 @@ import hough
 import tmd
 import radon
 from natsort import natsorted
+import subprocess
 #from demeter import sptools
 
 
 
 # ****************    SET PATHS      *******************************************************
+current_file_path = os.path.abspath(__file__)
+parent_directory = os.path.dirname(current_file_path)
+grand_directory = os.path.dirname(parent_directory)
+load_path = 'Input_Images'
+save_path = 'Output_Images'
+sinogram_path = 'Sinogram'
 
-load_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Input_Images/'
-save_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Output_Images/'
-sinogram_path = '/home/raphael/Documentos/masters_degree/Projeto_Pesquisa/trail-detector/core/Sinogram/'
+absolute_path =  os.path.join(parent_directory, load_path);
+print(absolute_path)
 
 # ****************    SET IMAGE NAMES      *************************************************
-#img_names = glob(os.path.join(load_path, 'conf_086*.png'))  # article for discipline
-img_names = glob(os.path.join(load_path, 'conf_*.png'))  # article for discipline
+img_names = glob(os.path.join(absolute_path, 'conf_086*.png'))  # article for discipline
+#img_names = glob(os.path.join(absolute_path, 'conf_*.png'))  # article for discipline
+print(img_names)
 #img_names = glob(os.path.join(load_path, 'test.png'))  # article for discipline
 
 
@@ -31,7 +38,7 @@ i = 0
 list_images = []
 list_angles = []
 time_process_imgs = []
-print_on_terminal = False
+print_on_terminal = True
 
 # *************   HEURISTIC BASIC SETUP  **********************************************
 algorithm = "RADON"    # Pick up one of heuristic available [PROJECTION, MIDDLE, HOUGH, PCA, RADON]
@@ -155,7 +162,7 @@ print("------------------------------------------")
 # ----------------------------------------------#
 #     (2)   SAVE MAIN RESULTS IN A CSV FILE     #
 # ----------------------------------------------#
-if (False):
+if (True):
     local_results = list(zip(list_images,list_angles))
     data_ordered = natsorted(local_results)
     np.savetxt('final_results.csv',data_ordered,fmt='%s',delimiter=',')
@@ -163,6 +170,10 @@ if (False):
 # ----------------------------------------------#
 #     (3)   CALL RESULTS ANALYSES               #
 # ----------------------------------------------#
-if (False):
-    os.chdir("../result_analyses")
-    os.system('python main.py ' + algorithm)
+if (True):
+    # Construct the path to the script in the parent directory
+    script_in_parent_path = os.path.join(grand_directory, 'result_analyses')
+    script_in_parent_path = os.path.join(script_in_parent_path, 'main.py')
+    # Execute the script in the parent directory
+    subprocess.run(['python', script_in_parent_path])
+
