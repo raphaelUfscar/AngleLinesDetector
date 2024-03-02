@@ -15,7 +15,9 @@ from natsort import natsorted
 print(sys.argv, len(sys.argv))
 
 # Acess core folder to gets algoritm orientation angle results
-os.chdir("../core")
+current_directory = os.getcwd()
+print("Current working directory:", current_directory)
+#os.chdir(current_directory + '\\core')
 # Creates a initial data frame based on 2 columns from final results file
 df_fr = pd.read_csv('final_results.csv', header=None)
 row,col = df_fr.shape
@@ -59,7 +61,7 @@ df_fr.loc[(row+1)] = ['Average Absolute Error','-----','-----',avg_abs_err]
 df_fr.loc[(row+2)] = ['Std dev','-----','-----', std_avg_abs_err]
 # Acess result_analyses folder to save the new dataframe as a single file
 os.chdir("../result_analyses")
-os.chdir(sys.argv[1])
+#os.chdir(sys.argv[0])
 df_fr.to_csv('data_performance.csv')
 
 # Write on the terminal the summary results

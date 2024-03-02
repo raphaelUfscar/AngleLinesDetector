@@ -27,8 +27,8 @@ absolute_path =  os.path.join(parent_directory, load_path);
 print(absolute_path)
 
 # ****************    SET IMAGE NAMES      *************************************************
-img_names = glob(os.path.join(absolute_path, 'conf_086*.png'))  # article for discipline
-#img_names = glob(os.path.join(absolute_path, 'conf_*.png'))  # article for discipline
+#img_names = glob(os.path.join(absolute_path, 'conf_086*.png'))  # article for discipline
+img_names = glob(os.path.join(absolute_path, 'conf_*.png'))  # article for discipline
 print(img_names)
 #img_names = glob(os.path.join(load_path, 'test.png'))  # article for discipline
 
