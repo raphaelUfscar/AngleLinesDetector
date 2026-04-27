@@ -15,43 +15,55 @@ import subprocess
 
 
 
-# ****************    SET PATHS      *******************************************************
+# ****************    PATHS + CONFIGURATION      ******************************************
+# Base directories relative to this script.
 current_file_path = os.path.abspath(__file__)
 parent_directory = os.path.dirname(current_file_path)
 grand_directory = os.path.dirname(parent_directory)
+
+# Dataset and output directories (relative names under `core/`).
 load_path = 'Input_Images'
-save_path = 'Output_Images'
+relative_save_path = 'Output_Images'
 sinogram_path = 'Sinogram'
 
-absolute_path =  os.path.join(parent_directory, load_path);
-print(absolute_path)
+absolute_path = os.path.join(parent_directory, load_path)
+save_path = os.path.join(parent_directory, relative_save_path)
+os.makedirs(save_path, exist_ok=True)
+print('Input folder:', absolute_path)
+print('Output folder:', save_path)
 
-# ****************    SET IMAGE NAMES      *************************************************
-#img_names = glob(os.path.join(absolute_path, 'conf_086*.png'))  # article for discipline
-img_names = glob(os.path.join(absolute_path, 'conf_*.png'))  # article for discipline
+# ****************    IMAGE INPUT SELECTION      *****************************************
+# Glob pattern to find input images in the `Input_Images` folder.
+# Use a narrow pattern for specific tests, or `conf_*.png` for full dataset.
+
+
+#img_names = glob(os.path.join(absolute_path, 'conf_*.png'))
+img_names =  glob(os.path.join(absolute_path, 'test.png'))
 print(img_names)
-#img_names = glob(os.path.join(load_path, 'test.png'))  # article for discipline
 
 
-# *************   PUBLIC VARIABLES  ***************************************************
-i = 0
-list_images = []
-list_angles = []
-time_process_imgs = []
-print_on_terminal = True
+# *************   PUBLIC RUNTIME STATE  ***********************************************
+# Counters and collections used while processing all images.
+image_index = 0
+processed_image_names = []
+detected_angles = []
+image_processing_times = []
+verbose = True
 
-# *************   HEURISTIC BASIC SETUP  **********************************************
-algorithm = "RADON"    # Pick up one of heuristic available [PROJECTION, MIDDLE, HOUGH, PCA, RADON]
-scan_resolution = 1    # Factor for angle step image rotation in degrees [1/scan_resolution]°
-image_rezise    = 4    # image downsize factor [original/image_rezise]
+# *************   ALGORITHM CONFIGURATION  ********************************************
+# Choose one heuristic pipeline to run (RADON is default). If you change this, ensure
+# the corresponding stage assignments below are correct.
+algorithm = "PROJECTION"  # options: PROJECTION, MIDDLE, HOUGH, PCA, RADON
+scan_resolution = 1  # angle step divisor: step size = 1/scan_resolution degrees
+image_resize_factor = 4     # downscale factor: output dimensions = original / image_resize_factor
 
-# *************   START PROCESSING ***********************************************
+# *************   IMAGE PROCESSING LOOP  *********************************************
 print("================  START PROCESSING  ================")
 for fn in img_names:
     base = os.path.basename(fn)
     file_name = (os.path.splitext(base)[0])
-    list_images.append(file_name)
-    if(print_on_terminal):
+    processed_image_names.append(file_name)
+    if(verbose):
         print("************ NEW IMAGE", file_name, "****************************")
     start_time = time.time()
     img = cv2.imread(fn)  # load images
@@ -60,38 +72,48 @@ for fn in img_names:
 
     if(algorithm == "PROJECTION"):
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
-        stage = 1
+        process_stage = 1
     elif(algorithm == "MIDDLE"):
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
-        stage = 1
+        process_stage = 1
     elif(algorithm == "HOUGH"):
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
-        stage = 2
+        process_stage = 2
     elif(algorithm == "PCA"):
         img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)  # Converts BGR to RGB
-        stage = 1
+        process_stage = 1
     elif(algorithm == "RADON"):
-        stage = 1
+        process_stage = 1
 
-    img = cv2.resize(img, (int(width/image_rezise), int(height/image_rezise)))
+    img = cv2.resize(img, (int(width/image_resize_factor), int(height/image_resize_factor)))
     [height, width, layer] = img.shape
     #print("height:", height, " width:", width)
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
-    # ~~~~~~~~~~~~ 1° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
-    if stage == 1:
+    # ~~~~~~~~~~~~ 1st STAGE: PREPROCESSING ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
+    # Stage 1 prepares the input image (segmentation, cleanup, rescaling, etc.) for
+    # the selected algorithm. It produces an intermediate `preprocessed_image` object.
+    if process_stage == 1:
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         if algorithm == "PROJECTION":
             first_stage = projection.segmentation(img, 'EXCESS_GREEN', 'CROP', 1, 'false')
-            stage = 2
+            process_stage = 2
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
+        elif algorithm == "MIDDLE":
+            first_stage = projection.segmentation(img, 'EXCESS_GREEN', 'CROP', 1, 'false')
+            process_stage = 2
+        # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
+        elif algorithm == "PCA":
+            first_stage = projection.segmentation(img, 'EXCESS_GREEN', 'CROP', 1, 'false')
+            process_stage = 2
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         elif algorithm == "RADON":
             first_stage = radon.RadonPreProcessing(img)
-            stage = 2
+            process_stage = 2
 
-    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  #
-    # ~~~~~~~~~~~~ 2° STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  #
-    if stage == 2:
+    # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ #
+    # ~~~~~~~~~~~~ 2nd STAGE: PRIMARY ANGLE ESTIMATION / DETECTION ~~~~~~~~~~~~~~~~~~~~~~~ #
+    if process_stage == 2:
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         if algorithm == "PROJECTION":            
 
@@ -104,45 +126,51 @@ for fn in img_names:
             coordinates = "-90to90Front"
 
             rotation = projection.main_projection(img, first_stage, scan_resolution, filter, coordinates, debug="false")
-            list_angles.append(rotation)
-            stage = "final"
+            detected_angles.append(rotation)
+            process_stage = "final"
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         elif algorithm == "MIDDLE":
-            final_stage = tmd.split(first_stage, save_path, 80, 1, 'Teste_', img)
-            hough.hough_std(final_stage)
-            stage = "final"
+            processed_image = tmd.split(first_stage, save_path, 80, 1, 'Teste_', img)
+            hough.hough_std(processed_image)
+            rotation = 0
+            detected_angles.append(rotation)
+            process_stage = "final"
 
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         elif algorithm == "PCA":
-            final_stage = pca.main_pca(img, first_stage)
+            processed_image, rotation = pca.main_pca(img, first_stage, plot_enabled=False)
+            detected_angles.append(rotation)
+            process_stage = "final"
 
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         elif algorithm == "HOUGH":
             vows = 200
-            final_stage = hough.find_lines(img, vows)
-            stage = "final"
+            processed_image, rotation = hough.find_lines(img, vows, plot_enabled=True)
+            detected_angles.append(rotation)
+            process_stage = "final"
 
         # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  #
         elif algorithm == "RADON":
-            rotation = radon.radonProcess(first_stage,scan_resolution ,sinogram_path,i,'false')
-            if(print_on_terminal):
-                print("Angle detected: ",rotation)
-            list_angles.append(rotation)            
-            stage = "final"
+            rotation = radon.radonProcess(first_stage, scan_resolution, sinogram_path, image_index, 'false')
+            detected_angles.append(rotation)
+            process_stage = "final"
 
     # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
-    # ~~~~~~~~~~~~ FINAL STAGE ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
-    if stage == "final":
+    # ~~~~~~~~~~~~ FINAL STAGE: RESULT RENDERING AND OUTPUT ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~#
+    # On successful detection, draw computed orientation and save the annotated image.
+    if process_stage == "final":
         time_img = time.time() - start_time
-        time_process_imgs.append(time_img)
+        image_processing_times.append(time_img)
 
-        final_stage = common.draw_orientation(img,rotation)
+        annotated_image = common.draw_orientation(img, rotation)
 
-        cv2.imwrite(save_path + file_name + '_%02i.png' % i, cv2.cvtColor(final_stage, cv2.COLOR_RGB2BGR))
-        #sptools.img_show(final_stage, file_name)
-    i += 1
+        # Save with index suffix and in BGR pixel order for OpenCV
+        output_file = os.path.join(save_path, f"{file_name}_{image_index:02d}.png")
+        cv2.imwrite(output_file, cv2.cvtColor(annotated_image, cv2.COLOR_RGB2BGR))
+        #sptools.img_show(annotated_image, file_name)
+    image_index += 1
 
-mean_time = sum(time_process_imgs) / len(time_process_imgs)
+mean_time = sum(image_processing_times) / len(image_processing_times)
 print("================  FINISH PROCESSING  ================")
 
 # *************   END OF MAIN APPLICATION  ***********************************************************
@@ -153,7 +181,7 @@ print("================  FINISH PROCESSING  ================")
 #     (1)   PRINT ALL RESULTS ON TERMINAL       #
 # ----------------------------------------------#
 print("-------- Summary Results -----------------")
-print(" N° images:", i)
+print(" N° images:", image_index)
 print(" Algorithm:", algorithm)
 print(" Scan Angle Resolution:", scan_resolution)
 print(" Processing time: %.3f seconds" % mean_time)
@@ -162,13 +190,14 @@ print("------------------------------------------")
 # ----------------------------------------------#
 #     (2)   SAVE MAIN RESULTS IN A CSV FILE     #
 # ----------------------------------------------#
-if (True):
-    local_results = list(zip(list_images,list_angles))
+if True:
+    local_results = list(zip(processed_image_names, detected_angles))
     data_ordered = natsorted(local_results)
-    np.savetxt('final_results.csv',data_ordered,fmt='%s',delimiter=',')
+    results_file_path = os.path.join(parent_directory, 'final_results.csv')
+    np.savetxt(results_file_path, data_ordered, fmt='%s', delimiter=',')
 
 # ----------------------------------------------#
-#     (3)   CALL RESULTS ANALYSES               #
+#     (3)   CALL RESULTS ANALYSES SCRIPT            #
 # ----------------------------------------------#
 if (True):
     # Construct the path to the script in the parent directory

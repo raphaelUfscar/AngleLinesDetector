@@ -39,9 +39,12 @@ def remove_outliers(data, fill=False, threshold=3.5):
 # **************** START APPLICATION *******************************************************
 # ******************************************************************************************
 
+# Always load from GroundTruth folder by absolute path
+script_directory = os.path.dirname(os.path.abspath(__file__))
+groundtruth_directory = os.path.abspath(os.path.join(script_directory, '..', 'GroundTruth'))
+print('Using groundtruth directory:', groundtruth_directory)
 
-os.chdir("../dbAnalyses")
-load_labelings = glob(os.path.join('full_analyse_*.csv'))  # Ants Path
+load_labelings = glob(os.path.join(groundtruth_directory, 'full_analyse_*.csv'))  # Ants Path
 
 n_files = len(load_labelings)
 list_values = []
